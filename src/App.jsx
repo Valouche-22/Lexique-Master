@@ -5463,10 +5463,9 @@ function StepPlayer({ step, totalSteps, allSteps, onClose, onComplete, onRecordR
 // ============================================================================
 
 const PHRASES_COUPLES_OVERVIEW = [
-  { id: '1', left: 'Affirmative', right: 'Négative' },
-  { id: '2', left: 'Active', right: 'Passive' },
-  { id: '3', left: 'Neutre', right: 'Exclamative' },
-  { id: '4', left: 'Personnelle', right: 'Impersonnelle' }
+  { id: '1', left: 'Préfixe', right: 'change le sens' },
+  { id: '2', left: 'Suffixe', right: 'change la nature' },
+  { id: '3', left: 'Radical', right: 'porte le sens de base' }
 ];
 
 function SheetsView({ topic }) {
@@ -5577,18 +5576,18 @@ function SheetsView({ topic }) {
 
       {topic === 'natures' ? (
         <>
-          {renderGroup('5 Mots Variables', 'text-indigo-600', 'variable')}
-          {renderGroup('5 Mots Invariables', 'text-emerald-600', 'invariable')}
+          {renderGroup('Morphèmes et composition', 'text-indigo-600', 'variable')}
+          {renderGroup('Dérivation, familles et autres procédés', 'text-emerald-600', 'invariable')}
         </>
       ) : (
         <>
           <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-4">
             <div className="space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
               <div>
-                <strong className="text-[#1C1917]">1 Type obligatoire</strong> : intention de communication (Déclaratif, Interrogatif ou Impératif).
+                <strong className="text-[#1C1917]">Préfixe = sens</strong> : placé avant le radical, il modifie le sens du mot (négation, temps, lieu, quantité).
               </div>
               <div>
-                <strong className="text-[#1C1917]">4 Couples de formes opposées</strong> : sur chaque ligne, c'est <strong>soit l'une, soit l'autre</strong> (jamais les deux), plus la forme <strong>emphatique</strong> qui n'a pas d'équivalent opposé.
+                <strong className="text-[#1C1917]">Suffixe = nature</strong> : placé après le radical, il donne le plus souvent la classe du mot (nom, adjectif ou verbe).
               </div>
             </div>
             <div className="space-y-1.5 pt-1">
@@ -5603,22 +5602,22 @@ function SheetsView({ topic }) {
                 </div>
               ))}
               <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-indigo-50/60 border border-indigo-200/70 text-xs font-medium text-indigo-950">
-                <span className="font-semibold">Emphatique</span>
+                <span className="font-semibold">Famille de mots</span>
                 <span className="text-indigo-500">·</span>
-                <span className="text-stone-600">sans équivalent opposé (présente ou absente)</span>
+                <span className="text-stone-600">même radical, sens voisin</span>
               </div>
             </div>
           </div>
-          {renderGroup('I. Les 3 Types de phrases', 'text-indigo-600', 'type')}
-          {renderGroup('II. Les 4 Couples d\'opposés + la forme Emphatique', 'text-emerald-600', 'forme')}
+          {renderGroup('I. Préfixes et suffixes de noms', 'text-indigo-600', 'type')}
+          {renderGroup('II. Suffixes, familles et décomposition', 'text-emerald-600', 'forme')}
         </>
       )}
 
       <div className="space-y-3 pt-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-amber-700 px-1">
           {topic === 'natures'
-            ? 'Mémo des 11 pièges classiques (Homonymes)'
-            : 'Mémo des 7 pièges classiques (Types & Formes)'}
+            ? 'Mémo des 10 pièges classiques (Morphologie)'
+            : 'Mémo des 8 pièges classiques (Préfixes et suffixes)'}
         </h2>
         <div className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
           <button
@@ -5627,12 +5626,12 @@ function SheetsView({ topic }) {
           >
             <div>
               <div className="font-semibold text-[#1C1917]">
-                {topic === 'natures' ? 'Les 11 mots qui changent de nature' : 'Les 7 pièges incontournables sur la phrase'}
+                {topic === 'natures' ? 'Les pièges incontournables en morphologie' : 'Les pièges incontournables sur les préfixes et suffixes'}
               </div>
               <div className="text-xs text-stone-500 mt-0.5">
                 {topic === 'natures'
-                  ? 'le/la/les, leur, du, des, ce, plusieurs, deux, que, qui, en, être/avoir'
-                  : 'neutre ↔ exclamative, emphatique sans opposé, impératif + !, extraction/détachement, il impersonnel, passif vs passé composé...'}
+                  ? 'composition ou dérivation, locution ou groupe libre, homophones, faux radicaux...'
+                  : 'mé- dans médecin, in- négatif ou dans, -eur personne ou qualité, table sans suffixe...'}
               </div>
             </div>
             {openId === 'pitfalls' ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
@@ -6031,7 +6030,7 @@ function ExamPlayer({
               {mode === 'general' && (
                 <div className="text-center">
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[11px] font-medium">
-                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Types & Formes' : '10 Natures'}
+                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Préfixes & Suffixes' : 'Morphologie'}
                   </span>
                 </div>
               )}
