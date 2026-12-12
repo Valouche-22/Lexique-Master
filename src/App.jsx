@@ -3199,23 +3199,32 @@ function shuffleCard(card) {
 
 function renderHighlighted(sentence, target) {
   if (!target || !sentence) return sentence;
-  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const parts = sentence.split(new RegExp(`(${escaped})`, 'i'));
-  let done = false;
-  return parts.map((part, idx) => {
-    if (!done && part.toLowerCase() === target.toLowerCase()) {
-      done = true;
-      return (
-        <span
-          key={idx}
-          className="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-indigo-100/90 text-indigo-950 font-semibold"
-        >
-          {part}
-        </span>
-      );
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
+  const sentenceNorm = norm(sentence);
+  // Candidats : cible exacte, cible sans tirets de morphème (spir-, dé-, -ons), puis chaque mot de la cible
+  const clean = target.replace(/^-+|-+$/g, '').trim();
+  const candidates = [target, clean, ...clean.split(/\s+/)].filter((c) => c && c.length >= 2);
+  for (const cand of candidates) {
+    const idx = sentenceNorm.indexOf(norm(cand));
+    if (idx === -1) continue;
+    // Étendre aux lettres du mot entier quand la cible est un morphème interne (spir- dans Respirer)
+    let start = idx;
+    let end = idx + cand.length;
+    if (cand !== target || target.includes('-')) {
+      while (start > 0 && /[A-Za-zÀ-ÖØ-öø-ÿ'-]/.test(sentence[start - 1])) start--;
+      while (end < sentence.length && /[A-Za-zÀ-ÖØ-öø-ÿ'-]/.test(sentence[end])) end++;
     }
-    return <span key={idx}>{part}</span>;
-  });
+    return (
+      <>
+        {sentence.slice(0, start)}
+        <span className="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-indigo-100/90 text-indigo-950 font-semibold underline decoration-indigo-400 decoration-2 underline-offset-4">
+          {sentence.slice(start, end)}
+        </span>
+        {sentence.slice(end)}
+      </>
+    );
+  }
+  return sentence;
 }
 
 function renderEqualHighlighted(sentence) {
@@ -5846,7 +5855,8 @@ function ExamPlayer({
   const q = initialQuestions[index];
   const getQuestionPrompt = useCallback((item) => {
     if (item?.prompt) return item.prompt;
-    return 'Quelle est la nature précise (ou le groupe) ?';
+    if (item?.target) return `À propos de « ${item.target} » : quelle est la bonne réponse ?`;
+    return 'Quelle est la bonne réponse ?';
   }, []);
 
   useEffect(() => {
@@ -6089,6 +6099,13 @@ function ExamPlayer({
               <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
+              {q.target && (
+                <div className="text-center -mt-3">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold">
+                    Élément visé : {q.target}
+                  </span>
+                </div>
+              )}
               <p className="text-sm font-semibold text-stone-500 text-center">
                 {getQuestionPrompt(q)}
               </p>
