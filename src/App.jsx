@@ -580,7 +580,7 @@ const STEPS_DATA = [
         type: 'ardoise',
         natureId: 'composition_courante',
         title: 'Exercice sur ardoise — Savante ou courante ?',
-        prompt: 'Écris sur ton ardoise deux colonnes et classe : automobile, poisson-chat, géologie, portefeuille, monothéisme, nouveau-né, carnivore, passepartout.',
+        prompt: 'Écris sur ton ardoise deux colonnes et classe : automobile, géologie, poisson-chat, monothéisme, nouveau-né, carnivore, passepartout, portefeuille.',
         checklist: [
           'Savante : automobile, géologie, monothéisme, carnivore',
           'Courante : poisson-chat, portefeuille, nouveau-né, passepartout'
@@ -974,7 +974,7 @@ const STEPS_DATA = [
         type: 'ardoise',
         natureId: 'autres_procedes',
         title: 'Exercice sur ardoise — Classe les procédés',
-        prompt: 'Classe sur ton ardoise : un ordi, la SPA, un courriel, un sandwich, une manif, le Brexit, un PDG, la bistronomie.',
+        prompt: 'Classe sur ton ardoise : la SPA, un ordi, un sandwich, une manif, un courriel, un PDG, la bistronomie, le Brexit.',
         checklist: ['Troncation : ordi, manif', 'Siglaison : SPA, PDG', 'Mot-valise : courriel, Brexit, bistronomie', 'Emprunt : sandwich'],
         tip: 'Six procédés, un exemple de chaque au minimum.'
       }
@@ -1065,7 +1065,7 @@ const STEPS_DATA = [
         type: 'ardoise',
         natureId: 'derivation',
         title: 'Exercice sur ardoise — Fiche 41 exercice 1',
-        prompt: 'Classe en deux colonnes : presqu\'île, impossible, vivre-ensemble, mécontent, géologie, courageux, nouveau-né, désordre, monothéisme, survenir.',
+        prompt: 'Classe en deux colonnes : impossible, mécontent, presqu\'île, courageux, géologie, nouveau-né, désordre, monothéisme, survenir, vivre-ensemble.',
         checklist: [
           'Dérivation : impossible, mécontent, courageux, désordre, survenir',
           'Composition : presqu\'île, vivre-ensemble, géologie, nouveau-né, monothéisme'
@@ -3154,6 +3154,49 @@ function shuffle(arr) {
   return copy;
 }
 
+
+// Mélange l'ordre des réponses d'une carte pour éviter tout motif prévisible
+// (ex. alternance régulière dérivation/composition dans les classements).
+function shuffleCard(card) {
+  if (!card || typeof card !== 'object') return card;
+  if (card.type === 'axes' && Array.isArray(card.axes)) {
+    return {
+      ...card,
+      axes: shuffle(card.axes).map((ax) => {
+        if (!Array.isArray(ax.options)) return ax;
+        const order = shuffle(ax.options.map((_, i) => i));
+        return { ...ax, options: order.map((i) => ax.options[i]), answer: order.indexOf(ax.answer) };
+      })
+    };
+  }
+  if (card.type === 'duel' && card.sentenceA && card.sentenceB && Math.random() < 0.5) {
+    const swapAB = (s) => (typeof s === 'string'
+      ? s.replace(/phrase A/g, 'phrase ').replace(/phrase B/g, 'phrase A').replace(/phrase /g, 'phrase B')
+         .replace(/Phrase A/g, 'Phrase ').replace(/Phrase B/g, 'Phrase A').replace(/Phrase /g, 'Phrase B')
+      : s);
+    return {
+      ...card,
+      sentenceA: card.sentenceB,
+      sentenceB: card.sentenceA,
+      answer: card.answer === 0 ? 1 : 0,
+      prompt: swapAB(card.prompt),
+      hint: swapAB(card.hint),
+      explanationRight: swapAB(card.explanationRight),
+      explanationWrong: swapAB(card.explanationWrong),
+      testTip: swapAB(card.testTip)
+    };
+  }
+  if (Array.isArray(card.options) && typeof card.answer === 'number') {
+    const order = shuffle(card.options.map((_, i) => i));
+    return { ...card, options: order.map((i) => card.options[i]), answer: order.indexOf(card.answer) };
+  }
+  if (Array.isArray(card.options) && typeof card.correctIndex === 'number') {
+    const order = shuffle(card.options.map((_, i) => i));
+    return { ...card, options: order.map((i) => card.options[i]), correctIndex: order.indexOf(card.correctIndex) };
+  }
+  return card;
+}
+
 function renderHighlighted(sentence, target) {
   if (!target || !sentence) return sentence;
   const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3378,7 +3421,7 @@ function parseAssistantResponse(rawText) {
     if (question && options.length >= 2 && !Number.isNaN(correctIndex) && correctIndex >= 0 && correctIndex < options.length) {
       segments.push({
         type: 'qcm',
-        qcm: { question, phrase, options, correctIndex, nature: nature || 'Général', explication }
+        qcm: shuffleCard({ question, phrase, options, correctIndex, nature: nature || 'Général', explication })
       });
     } else {
       segments.push({ type: 'text', content: block.trim() });
@@ -4718,7 +4761,7 @@ function FeedbackBlock({ isCorrect, correctLabel, explanationRight, explanationW
 // File d'une étape + réactivation : 2 questions des étapes précédentes
 // reviennent dans l'étape en cours pour ancrer les notions avant l'oubli.
 function buildStepQueue(step, allSteps) {
-  const base = step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false }));
+  const base = step.cards.map((c, i) => ({ ...shuffleCard(c), _uid: `${step.id}_${i}`, _isRetry: false }));
   if (!allSteps || step.id <= 1) return base;
   const pool = [];
   allSteps
@@ -4726,7 +4769,7 @@ function buildStepQueue(step, allSteps) {
     .forEach((s) => {
       s.cards.forEach((c, i) => {
         if (['qcm', 'duel', 'clickword', 'axes'].includes(c.type)) {
-          pool.push({ ...c, _uid: `rev_${s.id}_${i}`, _isRetry: false, _isReview: true, _reviewFrom: s.id, _reviewTitle: s.title });
+          pool.push({ ...shuffleCard(c), _uid: `rev_${s.id}_${i}`, _isRetry: false, _isReview: true, _reviewFrom: s.id, _reviewTitle: s.title });
         }
       });
     });
@@ -5773,7 +5816,7 @@ function isExamAnswerCorrect(item, ans) {
 function ExamPlayer({
   mode,
   examTitle,
-  initialQuestions,
+  initialQuestions: rawQuestions,
   isRetryErrors,
   onClose,
   onRecordResult,
@@ -5782,6 +5825,7 @@ function ExamPlayer({
   onRetryErrors,
   onNewEvaluation
 }) {
+  const initialQuestions = useMemo(() => (rawQuestions || []).map(shuffleCard), [rawQuestions]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [draftAxes, setDraftAxes] = useState({});
