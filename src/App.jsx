@@ -41,6 +41,10 @@ import {
 // Même schémas que GrammaMaître. Contenu fidèle au cours de Marie Camara
 // (ISFEC Bretagne) et aux fiches 16 et 41.
 // ============================================================================
+// LexiMaître — Données lexique (morphologie lexicale)
+// Même schémas que GrammaMaître. Contenu fidèle au cours de Marie Camara
+// (ISFEC Bretagne) et aux fiches 16 et 41.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -390,7 +394,7 @@ const CLASSIC_PITFALLS_MEMO = [
   {
     word: 'doublet / famille',
     caseA: 'Doublet : même ancêtre, deux formes (ministère / métier)',
-    caseB: 'Famille : même radical actuel (ministère, ministre, ministrable)'
+    caseB: 'Famille : même radical actuel (ministère, ministre, administrateur)'
   }
 ];
 
@@ -456,13 +460,13 @@ const STEPS_DATA = [
         natureId: 'morpheme',
         word: 'dé-',
         sentenceA: 'Défaire un nœud.',
-        sentenceB: 'Il défait son lacet chaque matin.',
-        prompt: 'Dans quelle phrase dé- est-il le plus visible comme préfixe de contraire ?',
+        sentenceB: 'Nous partirons demain matin.',
+        prompt: 'Dans quelle phrase dé- est-il un préfixe qui marque le contraire ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
-        hint: 'Dans les deux cas c\'est le même verbe ; cherche la forme à l\'infinitif où l\'on coupe le mieux.',
-        explanationRight: 'Oui, à l\'infinitif « défaire » se coupe nettement en dé- + faire, le contraire de faire.',
-        explanationWrong: 'Les deux contiennent dé-, mais l\'infinitif de la phrase A montre le mieux la coupure dé- + faire.',
+        hint: 'Défaire = dé- + faire, le contraire de faire. Demain ne se coupe pas en dé- + main.',
+        explanationRight: 'Exact ! Défaire se coupe en dé- + faire : dé- marque le contraire. Demain est un mot simple, sans préfixe.',
+        explanationWrong: 'Dans « demain », il n\'y a pas de préfixe dé- : c\'est un mot simple. Le préfixe de contraire est dans défaire, phrase A.',
         testTip: 'dé- = contraire, séparation.'
       },
       {
@@ -623,11 +627,11 @@ const STEPS_DATA = [
         type: 'clickword',
         natureId: 'locution',
         prompt: 'Clique sur la LOCUTION verbale :',
-        tokens: ['marcher', 'sur', 'des', 'œufs'],
-        correctIndex: 0,
-        hint: 'La locution commence par le verbe, mais elle forme un tout figé : clique sur son premier mot.',
-        explanationRight: 'Exact ! « Marcher sur des œufs » est une locution verbale figée : se conduire prudemment.',
-        explanationWrong: 'La locution verbale commence par le verbe « marcher » et forme un bloc figé.',
+        tokens: ['marcher vite', 'marcher sur des œufs', 'marcher dans la rue', 'marcher le matin'],
+        correctIndex: 1,
+        hint: 'Cherche le groupe figé dont le sens ne se déduit pas mot à mot.',
+        explanationRight: 'Exact ! « Marcher sur des œufs » est une locution verbale figée : se conduire prudemment. Les autres groupes sont libres.',
+        explanationWrong: 'Marcher vite, dans la rue, le matin sont des groupes libres. La locution figée est « marcher sur des œufs ».',
         testTip: 'Locution = bloc figé.'
       },
       {
@@ -752,15 +756,15 @@ const STEPS_DATA = [
       {
         type: 'duel',
         natureId: 'radical_famille',
-        word: 'marin',
+        word: 'marin / mère',
         sentenceA: 'Le marin regarde la mer.',
-        sentenceB: 'Il a un air marin.',
-        prompt: 'Dans quelle phrase « marin » renvoie-t-il le plus directement à la famille mer/mar- ?',
+        sentenceB: 'Sa mère prépare le repas.',
+        prompt: 'Dans quelle phrase le mot en gras appartient-il à la famille mer/mar- ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
-        hint: 'Le marin travaille sur la mer.',
-        explanationRight: 'Exact ! Le marin est l\'homme de la mer : famille mer/mar-.',
-        explanationWrong: 'Dans les deux cas c\'est la même famille, mais la phrase A montre le lien direct avec la mer.',
+        hint: 'Marin et mer partagent l\'idée de la mer (allomorphes mar-/mer-). Mère désigne un parent : autre famille, malgré la ressemblance de forme.',
+        explanationRight: 'Exact ! Marin appartient à la famille mer/mar-. Mère, malgré sa forme proche de mer, appartient à une autre famille : celle du parent.',
+        explanationWrong: 'Mère ne renvoie pas à la mer : c\'est un homophone, autre famille. Marin, phrase A, est de la famille mer/mar-.',
         testTip: 'mer / mar : même famille.'
       },
       {
@@ -946,13 +950,13 @@ const STEPS_DATA = [
         natureId: 'doublet_emprunt',
         word: 'forêt',
         sentenceA: 'La forêt est dense.',
-        sentenceB: 'Il forêt un trou dans le bois.',
+        sentenceB: 'Il perce le bois avec un foret.',
         prompt: 'Dans quelle phrase l\'accent circonflexe marque-t-il un ancien s disparu ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
-        hint: 'Forêt venait de forest.',
+        hint: 'Forêt venait de forest ; le foret est un outil pour percer.',
         explanationRight: 'Exact ! Forêt (anciennement forest) garde la trace du s dans l\'accent circonflexe.',
-        explanationWrong: 'La phrase B est fautive. L\'accent étymologique est dans forêt, phrase A.',
+        explanationWrong: 'Le foret, outil pour percer, n\'a pas d\'accent circonflexe. L\'accent étymologique est dans forêt, phrase A.',
         testTip: 'Forêt = forest.'
       },
       {
@@ -1038,7 +1042,7 @@ const STEPS_DATA = [
         word: 'gentillesse',
         sentenceA: 'La gentillesse de cette élève.',
         sentenceB: 'Un rouge-gorge dans le jardin.',
-        prompt: 'Dans quelle phrase le mot en gras implicite est-il un dérivé ?',
+        prompt: 'Dans quelle phrase le mot principal (gentillesse / rouge-gorge) est-il un dérivé ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
         hint: 'Gentil + -esse contre rouge + gorge.',
@@ -1463,7 +1467,7 @@ const EXAM_BANK_L2_S2 = [
     natureId: 'autres_procedes',
     sentence: 'Le Brexit fait débat.',
     target: 'Brexit',
-    options: ['Emprunt simple', 'Mot-valise', 'Sigle', 'Troncation'],
+    options: ['Dérivation', 'Mot-valise', 'Sigle', 'Troncation'],
     answer: 1,
     hint: 'Britain + exit.',
     expRight: 'Fusion de deux mots : mot-valise.',
@@ -1527,14 +1531,14 @@ const EXAM_BANK_L2_S2 = [
   },
   {
     natureId: 'derivation',
-    sentence: 'Impossible à croire.',
-    target: 'impossible',
+    sentence: 'Une apesanteur totale.',
+    target: 'apesanteur',
     options: ['Préfixe seul', 'Suffixe seul', 'Préfixe et suffixe', 'Composition'],
     answer: 2,
-    hint: 'Im- + poss- + -ible.',
-    expRight: 'Préfixe et suffixe à la fois.',
-    expWrong: 'Affixes des deux côtés.',
-    testTip: 'im-...-ible.'
+    hint: 'A- (sans) + pesant + -eur.',
+    expRight: 'A- devant et -eur derrière : préfixe et suffixe à la fois.',
+    expWrong: 'Il y a un affixe des deux côtés : a- (sans) et -eur.',
+    testTip: 'a-...-eur.'
   },
   {
     natureId: 'composition_courante',
@@ -1582,7 +1586,7 @@ const EXAM_BANK_L2_S2 = [
   },
   {
     natureId: 'derivation',
-    sentence: 'Elle chantonner doucement.',
+    sentence: 'Elle chantonne doucement.',
     target: 'chantonner',
     options: ['Composition', 'Dérivation', 'Troncation', 'Sigle'],
     answer: 1,
@@ -1924,7 +1928,7 @@ const PHRASES_SHEETS = [
         title: 'chant / cant-',
         desc: 'Chanter (allomorphes)',
         words: 'chanteur, chantonner, cantatrice, incantation',
-        example: 'Elle chantonner doucement.'
+        example: 'Elle chantonne doucement.'
       },
       {
         title: 'terr- / nom-',
@@ -1935,7 +1939,7 @@ const PHRASES_SHEETS = [
       {
         title: 'ministr- / livr-',
         desc: 'Ministère, livrer',
-        words: 'ministère, ministre, métier, livreur, livraison',
+        words: 'ministère, ministre, administrateur, livreur, livraison',
         example: 'La livraison arrive.'
       }
     ]
@@ -1995,7 +1999,7 @@ const PHRASES_PITFALLS_MEMO = [
   {
     word: '-eur',
     caseA: 'Nom de métier : chanteur, acteur, livreur',
-    caseB: 'Nom de qualité : douceur, largeur, solidité'
+    caseB: 'Nom de qualité : douceur, largeur, fraîcheur'
   },
   {
     word: '-able / -ible',
@@ -2094,7 +2098,7 @@ const PHRASES_STEPS_DATA = [
         options: ['Inaccord', 'Désaccord', 'Méaccord'],
         answer: 1,
         hint: 'Dés- marque la séparation, le contraire.',
-        explanationRight: 'Exact ! Désaccord, comme désentente... non, mésentente !',
+        explanationRight: 'Exact ! Dés- + accord = désaccord, le contraire de l\'accord.',
         explanationWrong: 'On dit désaccord, avec dés-.',
         testTip: 'dés- + accord.'
       },
@@ -2103,13 +2107,13 @@ const PHRASES_STEPS_DATA = [
         natureId: 'prefixes_negation',
         word: 'mé-',
         sentenceA: 'Il est mécontent de sa note.',
-        sentenceB: 'La mésentente grandit entre eux.',
-        prompt: 'Dans quelle phrase mé- exprime-t-il le mauvais, le négatif ?',
+        sentenceB: 'Le médecin examine le patient.',
+        prompt: 'Dans quelle phrase mé- est-il un préfixe négatif ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
-        hint: 'Mécontent = pas content ; mésentente aussi, mais cherche le plus direct.',
-        explanationRight: 'Exact ! Mécontent = pas content. Mésentente contient aussi més-, forme de mé- devant voyelle.',
-        explanationWrong: 'Les deux contiennent mé-/més- négatif ; mécontent, phrase A, est l\'exemple le plus direct.',
+        hint: 'Mécontent = mé- + content, pas content. Médecin ne se coupe pas en mé- + decin.',
+        explanationRight: 'Exact ! Mécontent = mé- (négatif) + content. Médecin est un mot simple, sans préfixe mé-.',
+        explanationWrong: 'Dans « médecin », il n\'y a pas de préfixe mé- séparable. Le préfixe négatif est dans mécontent, phrase A.',
         testTip: 'mé- = négatif.'
       },
       {
@@ -2163,7 +2167,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'clickword',
         natureId: 'prefixes_temps_lieu',
-        prompt: 'Clique sur le préfixe de lieu « à travers » :',
+        prompt: 'Clique sur le mot dont le préfixe signifie « à travers » :',
         tokens: ['transporter', 'souligner', 'surdoué', 'importer'],
         correctIndex: 0,
         hint: 'Trans- = à travers.',
@@ -2251,12 +2255,12 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_noms',
-        prompt: 'Nom formé sur « gentil » (fiche 16) ?',
-        options: ['Gentillesse', 'Gentiment', 'Gentilhomme'],
+        prompt: 'Nom de qualité formé sur « gentil » avec un suffixe (fiche 16) ?',
+        options: ['Gentillesse', 'Gentiment', 'Gentil'],
         answer: 0,
         hint: 'Suffixe de qualité -esse.',
         explanationRight: 'Exact ! Gentil + -esse = gentillesse, nom de qualité.',
-        explanationWrong: 'Le suffixe de qualité est -esse : gentillesse.',
+        explanationWrong: 'Gentiment est un adverbe et gentil un adjectif. Le nom de qualité en -esse est gentillesse.',
         testTip: '-esse = qualité.'
       },
       {
@@ -2368,12 +2372,12 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_adjectifs',
-        prompt: 'Adjectif formé sur « fatigue » ?',
-        options: ['Fatiguant', 'Fatigable', 'Fatigueur'],
+        prompt: 'Adjectif en -able, « que l\'on peut fatiguer » ?',
+        options: ['Fatigué', 'Fatigable', 'Fatigueur'],
         answer: 1,
         hint: '-able = que l\'on peut.',
         explanationRight: 'Exact ! Fatigable = que l\'on peut fatiguer, suffixe -able.',
-        explanationWrong: 'Le suffixe de possibilité est -able : fatigable.',
+        explanationWrong: 'Fatigué dit l\'état, pas la possibilité. Le suffixe -able donne fatigable : que l\'on peut fatiguer.',
         testTip: '-able = que l\'on peut.'
       },
       {
@@ -2482,11 +2486,11 @@ const PHRASES_STEPS_DATA = [
         type: 'clickword',
         natureId: 'familles_mots',
         prompt: 'Clique sur le mot de la famille de « long- » :',
-        tokens: ['prolonger', 'plonger', 'logement', 'longtemps'],
+        tokens: ['prolonger', 'plonger', 'logement', 'ongle'],
         correctIndex: 0,
         hint: 'Pro- + long- + -er.',
         explanationRight: 'Exact ! Prolonger = rendre plus long.',
-        explanationWrong: 'Plonger et logement sont d\'autres familles ; longtemps est un composé. Prolonger contient long-.',
+        explanationWrong: 'Plonger, logement et ongle sont d\'autres familles. Prolonger contient long-.',
         testTip: 'pro- + long- + -er.'
       },
       {
@@ -2620,7 +2624,7 @@ const PHRASES_STEPS_DATA = [
         type: 'qcm',
         natureId: 'decomposition',
         prompt: '« Inexprimable » (Pouchkine) se décompose en...',
-        options: ['in- + exprim- + -able', 'inex- + primable', 'in- + ex- + prim- + -able'],
+        options: ['in- + exprim- + -able', 'inex- + primable', 'inexprim- + -able'],
         answer: 0,
         hint: 'Négation + exprimer + que l\'on peut.',
         explanationRight: 'Exact ! In- (négation) + exprim- + -able : qu\'on ne peut pas exprimer.',
@@ -4298,6 +4302,7 @@ export default function App() {
         <StepPlayer
           step={activeSteps.find((s) => s.id === activeStepId)}
           totalSteps={activeSteps.length}
+          allSteps={activeSteps}
           onClose={() => setActiveStepId(null)}
           onComplete={() => markStepDone(activeStepId)}
           onRecordResult={recordResult}
@@ -4709,8 +4714,44 @@ function FeedbackBlock({ isCorrect, correctLabel, explanationRight, explanationW
 // 8. LECTEUR D'ÉTAPE (MODE FOCUS + COUPLES D'OPPOSÉS + ARDOISE + BOUCLE ERREURS)
 // ============================================================================
 
-function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onContextChange, onNextStep }) {
-  const [queue, setQueue] = useState(() => step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+
+// File d'une étape + réactivation : 2 questions des étapes précédentes
+// reviennent dans l'étape en cours pour ancrer les notions avant l'oubli.
+function buildStepQueue(step, allSteps) {
+  const base = step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false }));
+  if (!allSteps || step.id <= 1) return base;
+  const pool = [];
+  allSteps
+    .filter((s) => s.id < step.id)
+    .forEach((s) => {
+      s.cards.forEach((c, i) => {
+        if (['qcm', 'duel', 'clickword', 'axes'].includes(c.type)) {
+          pool.push({ ...c, _uid: `rev_${s.id}_${i}`, _isRetry: false, _isReview: true, _reviewFrom: s.id, _reviewTitle: s.title });
+        }
+      });
+    });
+  if (pool.length === 0) return base;
+  // Choix déterministe qui tourne selon l'étape : les rappels changent d'une étape à l'autre
+  const picks = [];
+  const startIdx = (step.id * 3) % pool.length;
+  for (let k = 0; k < pool.length && picks.length < 2; k++) {
+    const cand = pool[(startIdx + k * Math.max(1, Math.floor(pool.length / 2))) % pool.length];
+    if (!picks.some((x) => x._uid === cand._uid) && !picks.some((x) => x.natureId === cand.natureId)) picks.push(cand);
+  }
+  for (let k = 0; k < pool.length && picks.length < 2; k++) {
+    const cand = pool[(startIdx + k) % pool.length];
+    if (!picks.some((x) => x._uid === cand._uid)) picks.push(cand);
+  }
+  const queue = [...base];
+  // Un rappel au tiers du parcours, un autre avant la dernière carte (souvent l'ardoise finale)
+  const pos1 = Math.min(3, queue.length - 1);
+  queue.splice(pos1, 0, picks[0]);
+  if (picks[1]) queue.splice(Math.max(pos1 + 2, queue.length - 1), 0, picks[1]);
+  return queue;
+}
+
+function StepPlayer({ step, totalSteps, allSteps, onClose, onComplete, onRecordResult, onContextChange, onNextStep }) {
+  const [queue, setQueue] = useState(() => buildStepQueue(step, allSteps));
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState(null);
@@ -4725,7 +4766,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
   const [seenIds, setSeenIds] = useState({});
 
   useEffect(() => {
-    setQueue(step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+    setQueue(buildStepQueue(step, allSteps));
     setIndex(0);
     setFinished(false);
     setSelectedOpt(null);
@@ -4741,7 +4782,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
   }, [step]);
 
   const card = queue[index];
-  const interactiveTotal = useMemo(() => step.cards.filter((c) => c.type !== 'memo').length, [step.cards]);
+  const interactiveTotal = useMemo(() => buildStepQueue(step, allSteps).filter((c) => c.type !== 'memo').length, [step, allSteps]);
 
   useEffect(() => {
     if (!ardoiseTimerOn || ardoiseRevealed || card?.type !== 'ardoise') return;
@@ -5136,6 +5177,11 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
                   On revoit tes erreurs pour bien ancrer
                 </div>
               )}
+              {card._isReview && !card._isRetry && (
+                <div className="text-center text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  Réactivation — rappel de l'étape {card._reviewFrom} : {card._reviewTitle}
+                </div>
+              )}
 
               <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 shadow-xs">
                 <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-2 leading-relaxed">
@@ -5241,6 +5287,11 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
               {card._isRetry && (
                 <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
                   On revoit tes erreurs pour bien ancrer
+                </div>
+              )}
+              {card._isReview && !card._isRetry && (
+                <div className="text-center text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  Réactivation — rappel de l'étape {card._reviewFrom} : {card._reviewTitle}
                 </div>
               )}
 
