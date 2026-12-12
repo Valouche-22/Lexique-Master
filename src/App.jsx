@@ -6149,13 +6149,6 @@ function ExamPlayer({
               <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
-              {q.target && (
-                <div className="text-center -mt-3">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold">
-                    Élément visé : {q.target}
-                  </span>
-                </div>
-              )}
               <p className="text-sm font-semibold text-stone-500 text-center">
                 {getQuestionPrompt(q)}
               </p>
