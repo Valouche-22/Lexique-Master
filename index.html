@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LexiMaître — Morphologie lexicale</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#FAF9F6;color:#1C1917;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;background:rgba(250,249,246,.92);backdrop-filter:blur(6px);border-bottom:1px solid #E7E5E0;z-index:10}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  .head{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .logo span{color:#B45309}
+  .sub{color:#78716C;font-size:13px}
+  nav{display:flex;gap:8px;padding-bottom:12px}
+  nav button{flex:1;padding:10px;border-radius:12px;border:1px solid #E7E5E0;background:#fff;font-weight:600;cursor:pointer;font-size:15px}
+  nav button.on{background:#1C1917;color:#fff;border-color:#1C1917}
+  main{padding:20px 0 60px}
+  .card{background:#fff;border:1px solid #E7E5E0;border-radius:16px;padding:18px;margin-bottom:14px}
+  .step{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+  .num{width:40px;height:40px;flex:none;border-radius:50%;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step.done .num{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+  .step h3{margin:2px 0 4px;font-size:17px}
+  .step p{margin:0;color:#78716C;font-size:14px;line-height:1.45}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;padding:3px 8px;border-radius:999px;margin-bottom:10px}
+  .tag.green{color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
+  .tag.dark{color:#fff;background:#1C1917;border-color:#1C1917}
+  h2{font-size:20px;margin:4px 0 10px;letter-spacing:-.01em}
+  .body{white-space:pre-line;line-height:1.6;font-size:15.5px}
+  .tip{margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+  .opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border-radius:12px;border:1px solid #E7E5E0;background:#fff;font-size:15.5px;cursor:pointer}
+  .opt:hover{border-color:#D6D3D1}
+  .opt.good{background:#ECFDF5;border-color:#6EE7B7;color:#065F46;font-weight:600}
+  .opt.bad{background:#FFF1F2;border-color:#FDA4AF;color:#9F1239}
+  .opt:disabled{cursor:default;opacity:.95}
+  .explain{margin-top:12px;border-radius:12px;padding:12px 14px;line-height:1.55;font-size:15px}
+  .explain.good{background:#ECFDF5;border:1px solid #A7F3D0}
+  .explain.bad{background:#FFF1F2;border:1px solid #FECDD3}
+  .btn{display:inline-block;padding:12px 20px;border-radius:12px;border:1px solid #1C1917;background:#1C1917;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  .btn.ghost{background:#fff;color:#1C1917;border-color:#E7E5E0}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+  .prog{height:8px;background:#E7E5E0;border-radius:99px;overflow:hidden;margin:10px 0 18px}
+  .prog div{height:100%;background:#059669;border-radius:99px;transition:width .3s}
+  input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #D6D3D1;font-size:16px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  td,th{border-bottom:1px solid #E7E5E0;padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:#78716C;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .score{font-size:42px;font-weight:800;text-align:center;margin:10px 0}
+  .muted{color:#78716C;font-size:14px;line-height:1.5}
+  details summary{cursor:pointer;font-weight:700;padding:6px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="head"><div><div class="logo">Lexi<span>Maître</span></div><div class="sub">Morphologie lexicale · cours de Marie Camara</div></div>
+  <div class="sub" id="globalProg"></div></div>
+  <nav>
+    <button id="tab-parcours" onclick="setTab('parcours')">Parcours</button>
+    <button id="tab-fiches" onclick="setTab('fiches')">Fiches</button>
+    <button id="tab-examen" onclick="setTab('examen')">Examen</button>
+  </nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+const STEPS=[
+{id:1,title:"Morphologie lexicale et morphèmes",subtitle:"Poser les fondations — 8 min",cards:[
+ {type:"memo",tag:"Mémo — Cours",title:"Qu'est-ce que la morphologie lexicale ?",body:"Discipline qui étudie la structure et la formation des mots.\n\nLe mot vient du grec morphé (« forme ») et logos (« traité, loi »). Le mot allemand Morphologie a été créé en 1790 par Goethe.\n\nLexicale vient de lexique : racine lexic- + suffixe -al.",tip:"À retenir par cœur : morphologie = forme + traité. C'est l'étude de la forme des mots."},
+ {type:"memo",tag:"Mémo — Cours",title:"Les morphèmes",body:"Morphème : plus petite unité de signification que l'on peut isoler, par exemple dé- dans défaire.\n\n• Morphème lexical libre : autonome, peut s'employer seul (chanter dans déchanter).\n• Morphème lexical lié : soudé à un autre morphème (spir- dans respirer).\n• Morphème grammatical flexionnel : genre, nombre, personne, temps.\n• Morphème grammatical dérivationnel : affixe, préfixe ou suffixe.",tip:"Mot simple = un seul morphème lexical (terre, fer). Mot complexe = plusieurs morphèmes (dé-chanter, automobile)."},
+ {type:"qcm",prompt:"Dans « respirer », le morphème spir- est…",options:["Un morphème lexical libre","Un morphème lexical lié","Un morphème flexionnel"],answer:1,explain:"Spir- n'existe jamais seul, il est soudé à d'autres morphèmes : c'est un morphème lexical lié."},
+ {type:"qcm",prompt:"Le -s du pluriel est un morphème…",options:["Lexical","Grammatical flexionnel","Grammatical dérivationnel"],answer:1,explain:"Il marque le nombre : c'est une marque de flexion, pas un affixe qui crée un mot nouveau."},
+ {type:"ardoise",title:"Page blanche — Étape 1",prompt:"Ardoise à la main, écris de mémoire : la définition de la morphologie lexicale, ce qu'est un morphème avec l'exemple du cours, et la différence entre morphème lexical libre et lié.",answer:"Morphologie lexicale : discipline qui étudie la structure et la formation des mots. Morphème : plus petite unité de signification isolable (dé- dans défaire). Libre : autonome (chanter). Lié : soudé à un autre (spir- dans respirer)."}
+]},
+{id:2,title:"Composition et locutions",subtitle:"Deux morphèmes lexicaux associés — 12 min",cards:[
+ {type:"memo",tag:"Mémo — Cours",title:"La composition",body:"Former un mot complexe en associant deux morphèmes lexicaux. Le mot composé est un mot nouveau, avec un sens propre.\n\n• Composition savante : morphèmes grecs ou latins (automobile, généalogie).\n• Composition courante : morphèmes lexicaux français (poisson-chat, rouge-gorge, portefeuille).",tip:"Structures à connaître : nom+nom, nom+préposition+nom, nom+adjectif, adjectif+nom, verbe+nom, préposition+nom, préposition+verbe, adjectif+adjectif, adverbe+adjectif."},
+ {type:"memo",tag:"Mémo — Cours",title:"Quatre écritures, et les locutions",body:"• Soudés : portemanteau, contretemps\n• Trait d'union : timbre-poste, chef-d'œuvre\n• Préposition : chemin de fer, machine à laver\n• Juxtaposés : chaise longue, compte rendu, bleu marine\n\nLocutions = groupes de mots figés : verbales (avoir l'air, marcher sur des œufs), adverbiales (peut-être), prépositionnelles (à côté de), conjonctives (parce que).",tip:"Ne confonds pas mot composé et locution : la locution est figée, son sens global ne se déduit pas mot à mot."},
+ {type:"qcm",prompt:"« Automobile » est formé par…",options:["Composition savante","Composition courante","Dérivation"],answer:0,explain:"Auto- (grec, soi-même) + mobile (latin) : morphèmes savants grecs et latins."},
+ {type:"qcm",prompt:"« Portefeuille » a pour structure…",options:["Nom + nom","Verbe + nom","Adjectif + nom"],answer:1,explain:"Porte (verbe porter) + feuille (nom) : verbe + nom, comme porte-clés."},
+ {type:"qcm",prompt:"« Marcher sur des œufs » est…",options:["Un mot composé","Une locution verbale","Un mot dérivé"],answer:1,explain:"Groupe figé qui signifie « se conduire prudemment » : locution verbale."},
+ {type:"ardoise",title:"Ardoise — Étape 2",prompt:"Écris 4 structures de mots composés avec un exemple du cours pour chacune, puis classe : portemanteau, timbre-poste, chemin de fer, chaise longue (soudé, trait d'union, préposition, juxtaposé).",answer:"Nom+nom : poisson-chat. Verbe+nom : portefeuille. Adjectif+nom : rouge-gorge. Nom+prép+nom : pomme de terre. Soudé : portemanteau. Trait d'union : timbre-poste. Préposition : chemin de fer. Juxtaposé : chaise longue."}
+]},
+{id:3,title:"Dérivation, préfixes et suffixes",subtitle:"Le cœur de l'épreuve — 18 min",cards:[
+ {type:"memo",tag:"Mémo — Cours",title:"Radical et famille de mots",body:"On appelle famille de mots tous les mots formés sur un même radical, véhiculant la même idée.\n\nLes mots dérivés sont constitués du radical et d'affixes (préfixes et/ou suffixes).\n\nExemples du cours : port- (portable, emporter, transport), form- (formation, déformer, uniforme), chant/cant- (chanteur, cantatrice), terr- (terrain, atterrir), nom- (prénom, pronom).",tip:"Le radical peut changer de forme : chant / cant, mer / mar. Ce sont des allomorphes."},
+ {type:"memo",tag:"Mémo — Cours",title:"Préfixe ou suffixe ?",body:"Le PRÉFIXE (précédent) modifie le SENS du mot (négation, intensité, réciprocité…). La nature du mot reste identique : nom → prénom.\n\nLe SUFFIXE (suivant) modifie la NATURE du mot (adjectif, nom, adverbe, verbe). Le sens de base reste le même : nom → nominatif.",tip:"Préfixe = sens. Suffixe = nature. C'est LA distinction à savoir par cœur."},
+ {type:"memo",tag:"Mémo — À mémoriser",title:"Les préfixes qui comptent le plus",body:"Négation / contraire : a-, an-, in-, im-, il-, ir-, dé-, dés-, dis-, mal-, mé-, non-\nTemps : pré- (avant), post- (après), re-/ré- (à nouveau)\nLieu : en-/em-/im- (dans), ex-/extra- (hors), sou-/sub- (sous), sur-/super- (sur), trans- (à travers), péri- (autour), inter-/entre- (entre)\nQuantité : bi- (deux), mono- (un), poly- (plusieurs), mini-, hyper- (excès), hypo- (insuffisance)\nOpposition : anti-, contre-\nEnsemble : co-, com-, con-, col-, syn-, sym-",tip:"Attention aux formes : in- devient im- devant m/b/p (impossible), il- devant l (illisible), ir- devant r (irréel)."},
+ {type:"memo",tag:"Mémo — À mémoriser",title:"Les suffixes qui comptent le plus",body:"Noms d'action ou de résultat : -ade, -age, -aison, -ation/-ition, -ance/-ence, -ment, -ure\nNoms de métier / qui fait l'action : -aire, -ateur, -eur, -ien, -ier\nQualité : -ie, -esse, -eur, -ise, -té\nDiminutif : -eau/-elle, -et, -iche, -ille, -in, -on, -ot\nAdjectifs de possibilité : -able, -ible, -uble\nAdjectifs : -ain, -aire, -al, -el, -é, -eux/-euse, -if/-ive, -ique\nVerbes : -fier, -ir, -iser, -oyer",tip:"Le suffixe te dit la classe du mot même si tu ne connais pas le mot : -ité = nom féminin, -ment = adverbe ou nom d'action, -eux = adjectif."},
+ {type:"qcm",prompt:"Dans « prénom », le préfixe pré- a modifié…",options:["La nature du mot","Le sens du mot","Les deux"],answer:1,explain:"Nom et prénom sont tous deux des noms masculins : le préfixe change le sens (avant), pas la nature."},
+ {type:"qcm",prompt:"« Illisible » signifie…",options:["Très lisible","Qu'on ne peut pas lire","Qui lit lentement"],answer:1,explain:"il- (variante de in-, négation) + lis- + -ible (que l'on peut) : qu'on ne peut pas lire."},
+ {type:"input",prompt:"Décompose « souterrain » : écris le préfixe (sans le tiret).",accept:["sous","sou"],explain:"sou(s)- (sous) + terr- (terre) + -ain : qui est sous la terre."},
+ {type:"ardoise",title:"Ardoise — Étape 3",prompt:"Page blanche : écris tous les préfixes de négation que tu connais avec un exemple chacun, puis décompose invisible, déchanter, chanteur, prolongation. Défi 2 minutes : le plus de mots de la famille de port-.",answer:"Négation : a-/an- (anormal), in-/im-/il-/ir- (inégal, impossible, illégal, irréel), dé-/dés-/dis- (défaire), mal-/mé- (malaise, mécontent), non- (non-lieu). Invisible = in+vis+ible. Déchanter = dé+chant+er. Chanteur = chant+eur. Prolongation = pro+long+ation."}
+]},
+{id:4,title:"Fiche 16 — Exercices d'ancrage",subtitle:"Exercices 4, 9 et 11 demandés par ta professeure — 14 min",cards:[
+ {type:"memo",tag:"Fiche 16",title:"Exercice 4 — Le préfixe in-",body:"Ajoute le préfixe in- (négation) à ces adjectifs pour former leur contraire, sur ton ardoise, en faisant attention à sa forme selon la première lettre :\n\ncroyable · lisible · possible · moral · faisable · transportable · dicible · visible · légal · imitable · patient",tip:"Devant l, m, p, r, le préfixe se modifie : il-, im-, ir-… et la consonne double."},
+ {type:"input",prompt:"Contraire de « lisible » avec in- ?",accept:["illisible"],explain:"in- + lisible → illisible (doublement du l)."},
+ {type:"input",prompt:"Contraire de « possible » avec in- ?",accept:["impossible"],explain:"in- devient im- devant p : impossible."},
+ {type:"input",prompt:"Contraire de « légal » avec in- ?",accept:["illégal","illegal"],explain:"in- devient il- devant l : illégal."},
+ {type:"memo",tag:"Fiche 16",title:"Exercice 9 — Former des adjectifs",body:"À partir de ces mots, propose un adjectif sur ton ardoise et écris le suffixe utilisé :\n\nharmonie · nerf · merveille · plaire · fatigue · joie · soupçon · excès · envie · pore",tip:"Suffixes d'adjectifs : -eux/-euse, -able/-ible, -if/-ive, -ique, -al, -el…"},
+ {type:"input",prompt:"Adjectif formé sur « merveille » ?",accept:["merveilleux","merveilleuse"],explain:"merveille + -eux → merveilleux."},
+ {type:"input",prompt:"Adjectif formé sur « fatigue » ?",accept:["fatigable","fatigué","fatigue"],explain:"fatigue + -able → fatigable (ou fatigué)."},
+ {type:"memo",tag:"Fiche 16",title:"Exercice 11 — Former des noms",body:"À partir de ces mots, propose un nom sur ton ardoise et écris le suffixe utilisé :\n\nagir · cuire · gentil · gercer · élégant · mordre · observer · griller · cavaler · arrogant",tip:"Suffixes de noms : -tion, -age, -esse, -ance/-ence, -eur, -ité…"},
+ {type:"input",prompt:"Nom formé sur « gentil » ?",accept:["gentillesse"],explain:"gentil + -esse → gentillesse."},
+ {type:"input",prompt:"Nom formé sur « observer » ?",accept:["observation","observateur","observatrice"],explain:"observer → observation (-ation) ou observateur (-ateur)."}
+]},
+{id:5,title:"Fiche 41 — Dérivation et composition",subtitle:"Exercices 1, 2 et 4 — 11 min",cards:[
+ {type:"memo",tag:"Fiche 41",title:"Exercice 1 — Dérivation ou composition ?",body:"Classe ces mots sur ton ardoise, en deux colonnes :\n\npresqu'île · carnivore · impossible · vivre-ensemble · gentillesse · mécontent · chantonner · après-midi · rappeler · géologie · gendarme · pourboire · nouveau-né · courageux · passepartout · quadrupède · monothéisme · survenir · épuisement · désordre",tip:"Composition = deux morphèmes lexicaux. Dérivation = radical + affixes."},
+ {type:"qcm",prompt:"« Carnivore » est formé par…",options:["Dérivation","Composition savante","Composition courante"],answer:1,explain:"Carni- (latin, chair) + -vore (latin, qui mange) : composition savante."},
+ {type:"qcm",prompt:"« Gentillesse » est formé par…",options:["Dérivation","Composition","Locution"],answer:0,explain:"gentil + suffixe -esse : dérivation."},
+ {type:"memo",tag:"Fiche 41",title:"Exercice 2 — Préfixe, suffixe, ou les deux ?",body:"Indique pour chaque mot, sur ton ardoise, s'il est formé à l'aide d'un préfixe, d'un suffixe, ou des deux :\n\napesanteur · allonger · coexister · découper · droiture · enfantin · éprouver · folie · gentillesse · impossible · isoloir · journalisme · légendaire · maquillage · mécontent · préretraite · retrouver · rêvasser · trottiner · attroupement"},
+ {type:"qcm",prompt:"« Impossible » est formé avec…",options:["Un préfixe seulement","Un suffixe seulement","Un préfixe et un suffixe"],answer:2,explain:"im- (négation) + poss- + -ible : préfixe et suffixe."},
+ {type:"memo",tag:"Fiche 41",title:"Exercice 4 — Antonymes par préfixe",body:"Forme les antonymes de ces mots à l'aide d'un préfixe, sur ton ardoise :\n\ncontent · accord · responsable · entente · habile · coudre · normal · légal · réel"},
+ {type:"input",prompt:"Antonyme de « content » par préfixe ?",accept:["mécontent","mecontent"],explain:"mé- + content → mécontent."},
+ {type:"input",prompt:"Antonyme de « coudre » par préfixe ?",accept:["découdre","decoudre"],explain:"dé- + coudre → découdre."}
+]},
+{id:6,title:"Bilan et autres procédés",subtitle:"Conversion, sigles, mots-valises — 7 min",cards:[
+ {type:"memo",tag:"Mémo — Cours",title:"Les autres procédés de formation",body:"• Conversion : le mot change de classe sans changer de forme.\n• Troncation : ordi, manif, métro, psy, appart.\n• Siglaison : SPA, PDG, BD, SNCF, ONU.\n• Mot-valise : courriel, Brexit, bistronomie, burkini, attachiant.\n• Emprunt : job, slalom, pizza, sandwich.\n• Doublet : ministère et métier, du même ancêtre latin ministerium.\n• Accent circonflexe étymologique : ancêtre, forêt (ancien s disparu)."},
+ {type:"qcm",prompt:"« Courriel » est…",options:["Un emprunt","Un mot-valise","Un sigle"],answer:1,explain:"Courrier + électronique fusionnés : mot-valise."},
+ {type:"qcm",prompt:"« Ministère » et « métier » forment…",options:["Une famille de mots","Un doublet","Deux locutions"],answer:1,explain:"Même ancêtre latin ministerium, deux évolutions différentes : doublet."},
+ {type:"ardoise",title:"Page blanche finale",prompt:"PDF fermé, écris tout ce que tu sais définir en morphologie lexicale. Puis dernier test : décompose ministrable, administrateur, ressemblance, livreur, livraison ; donne deux familles de mots, trois mots composés, trois emprunts, un doublet.",answer:"ministr-able, ad-ministr-ateur, res-sembl-ance, livr-eur, livr-aison. Familles : ministr- (ministère, ministre, métier) et livr- (livrer, livraison). Composés : grand-père, généalogie, c'est-à-dire. Emprunts : job, slalom, pizza. Doublet : ministère / métier."}
+]}
+];
+const FICHES=[
+ {title:"Les principaux préfixes",rows:[["a, an","négation, privation","anormal"],["ad, a, ac, af, ap","rapprochement, direction","admettre, accueillir"],["ab, abs","éloignement","abdiquer, absent"],["anté, anti","avant","antérieur, anticiper"],["anti","contre, opposé","antivol"],["auto","soi-même","autocollant"],["bi, bis","deux","bicyclette, bipède"],["circon, circum","autour","circuit, circonférence"],["co, com, con, col","ensemble","coopération, collaborer"],["contre","opposition, proximité","contre-poison, contredire"],["dé(s), dis","séparation, contraire","défaire, disparaître"],["dys","mal","dyslexie"],["en, em, in, im, il, ir","dans, à l'intérieur","emporter, importer"],["entre, inter","réciproque, entre","entraide, interligne"],["ex, extra","en dehors, ancien","extérieur, exporter"],["hémi, semi","à demi","hémisphère, semi-voyelle"],["hétéro / homo","différent / semblable","hétérogène / homogène"],["hyper / hypo","excès / insuffisance","hypertension / hypotension"],["in, im, il, ir","négatif","inégal, illégal, irréparable"],["mal, mau, mé(s)","négatif, mauvais","malaise, mécontent"],["méta","au-delà","métamorphose"],["mini / mono / poly","petit / un / plusieurs","minimum / monotone / polyvalent"],["néo","nouveau","néonatal"],["non","négation","non-lieu"],["outre","au-delà","outremer"],["par, per","achèvement, au milieu","parachever"],["para","protection, voisin de","parachute, paraphrase"],["péri","autour de","périmètre"],["post / pré","après / avant","posthume / préparation"],["pro, pour","en avant, en faveur de","prolonger, pourboire"],["r(e), ré","répétition","refaire, réagir"],["rétro","en arrière","rétroviseur"],["sou(s), sub","au-dessous","souligner, subalterne"],["super, sur","au-dessus, intensif","superficie, surdoué"],["syn, sym","réunion","synonyme, sympathie"],["télé","à distance","téléphone"],["trans, tra, tré","au-delà, à travers","transporter, traverser"],["uni","un seul élément","uniforme"],["vi(ce)","à la place de","vicomte, vice-président"]]},
+ {title:"Les principaux suffixes",rows:[["-ade, -age, -aison, -ation, -ance, -ment, -ure","nom : action ou résultat","baignade, voyage, liaison, rangement"],["-aire, -ateur, -eur, -ien, -ier","nom : qui fait l'action, métier","bibliothécaire, acteur, fermière"],["-ais, -ois, -ain, -ien","nom : nationalité, origine","japonais, champenois"],["-er, -ier","nom : végétaux","pommier, oranger"],["-eur, -oir, -ier","nom : instrument, objet","classeur, rasoir, dentier"],["-erie, -oir","nom : lieu","épicerie, comptoir"],["-ée","nom : contenu, mesure","bouchée, matinée"],["-ie, -esse, -eur, -ise, -té","nom : qualité","perfidie, hardiesse, loyauté"],["-isme","nom : opinion, doctrine","journalisme"],["-eau, -et, -iche, -ille, -in, -on, -ot","nom : diminutif","lionceau, chaton, portillon"],["-aille, -ard, -asse, -âtre","nom : péjoratif","marmaille, chauffard"],["-able, -ible, -uble","adjectif : possibilité","aimable, lisible, soluble"],["-ain, -aire, -al, -el, -é, -ique","adjectif : origine, relatif à","légendaire, convivial, chimique"],["-é, -eux/-euse, -u","adjectif : possession, abondance","ailé, pierreux, bossu"],["-if/-ive, -ile","adjectif : aptitude","expressif, fragile"],["-issime","adjectif : superlatif","richissime"],["-et, -ichon, -ot","adjectif : diminutif","propret, rondelet"],["-fier, -ir","verbe : rendre, devenir","blanchir, vérifier"],["-iser","verbe : agir en, rendre semblable","tyranniser, scandaliser"],["-oyer","verbe : action","guerroyer, tutoyer"],["-ailler, -eler, -eter, -iller, -oter","verbe : diminutif, péjoratif","discutailler, voleter, pleurnicher"],["-asser","verbe : péjoratif","bavasser, rêvasser"]]},
+ {title:"Composition — structures et écritures",rows:[["Nom + nom","poisson-chat"],["Nom + préposition + nom","pomme de terre"],["Nom + adjectif","coffre-fort"],["Adjectif + nom","rouge-gorge"],["Verbe + nom","portefeuille, porte-clés"],["Préposition + nom","avant-projet"],["Préposition + verbe","sous-entendre"],["Adjectif + adjectif","aigre-doux"],["Adverbe + adjectif","tout-puissant"],["Soudés","portemanteau, contretemps"],["Trait d'union","timbre-poste, chef-d'œuvre"],["Préposition","chemin de fer, machine à laver"],["Juxtaposés","chaise longue, compte rendu"]]}
+];
+const EXAM=[
+ {q:"La morphologie lexicale étudie…",o:["La conjugaison des verbes","La structure et la formation des mots","L'ordre des mots dans la phrase"],a:1},
+ {q:"Dans « défaire », dé- est…",o:["Un morphème lexical libre","Un préfixe dérivationnel","Un morphème flexionnel"],a:1},
+ {q:"Le préfixe modifie surtout…",o:["La nature du mot","Le sens du mot","L'orthographe du radical"],a:1},
+ {q:"Le suffixe modifie surtout…",o:["Le sens de base","La nature du mot","Le nombre"],a:1},
+ {q:"« Automobile » : composition…",o:["Courante","Savante","Par locution"],a:1},
+ {q:"« Rouge-gorge » a pour structure…",o:["Nom + nom","Adjectif + nom","Verbe + nom"],a:1},
+ {q:"« À cause de » est…",o:["Un mot composé","Une locution prépositionnelle","Un mot dérivé"],a:1},
+ {q:"Contraire de « visible » avec in- ?",o:["Invisible","Imvisible","Ilvisible"],a:0},
+ {q:"« Chanteur » est formé avec…",o:["Un préfixe","Un suffixe","Deux morphèmes lexicaux"],a:1},
+ {q:"Famille de mots : même…",o:["Suffixe","Radical","Préfixe"],a:1},
+ {q:"« Bistronomie » est…",o:["Un emprunt","Un sigle","Un mot-valise"],a:2},
+ {q:"« Métro » est formé par…",o:["Troncation","Dérivation","Composition savante"],a:0},
+ {q:"Ministère / métier : c'est…",o:["Un doublet","Une locution","Une conversion"],a:0},
+ {q:"Le suffixe -ité forme…",o:["Un adverbe","Un nom féminin","Un verbe"],a:1},
+ {q:"« Souterrain » se décompose en…",o:["sou + terrain","sous + terr + ain","souter + rain"],a:1}
+];
+let tab="parcours", activeStep=null, cardIdx=0, answered={}, exam=null;
+const KEY="leximaitre_v1";
+let progress=JSON.parse(localStorage.getItem(KEY)||'{"done":[],"right":0,"wrong":0,"best":null}');
+function save(){localStorage.setItem(KEY,JSON.stringify(progress))}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function norm(s){return s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"")}
+function setTab(t){tab=t;activeStep=null;exam=null;render()}
+function render(){
+  ["parcours","fiches","examen"].forEach(t=>document.getElementById("tab-"+t).className=t===tab?"on":"");
+  document.getElementById("globalProg").textContent=progress.done.length+" / "+STEPS.length+" étapes";
+  const app=document.getElementById("app");
+  if(tab==="parcours") app.innerHTML=activeStep===null?viewParcours():viewStep();
+  else if(tab==="fiches") app.innerHTML=viewFiches();
+  else app.innerHTML=viewExam();
+  window.scrollTo(0,0);
+}
+function viewParcours(){
+  const pct=Math.round(progress.done.length/STEPS.length*100);
+  let h=`<h2>Parcours morphologie lexicale</h2><p class="muted">Séance d'environ 1 h 10, dans l'ordre du cours de ta professeure. À chaque étape : lis le cours, puis mets immédiatement en pratique sur ton ardoise.</p><div class="prog"><div style="width:${pct}%"></div></div>`;
+  for(const s of STEPS){
+    const done=progress.done.includes(s.id);
+    h+=`<div class="card step ${done?"done":""}" onclick="openStep(${s.id})"><div class="num">${done?"✓":s.id}</div><div><h3>${s.title}</h3><p>${s.subtitle} · ${s.cards.length} cartes</p></div></div>`;
+  }
+  h+=`<div class="row"><span class="muted">Bonnes réponses : ${progress.right} · Erreurs : ${progress.wrong}${progress.best!==null?" · Meilleur examen : "+progress.best+" / "+EXAM.length:""}</span><button class="btn ghost" onclick="if(confirm('Réinitialiser la progression ?')){progress={done:[],right:0,wrong:0,best:null};save();render()}">Réinitialiser</button></div>`;
+  return h;
+}
+function openStep(id){activeStep=id;cardIdx=0;answered={};render()}
+function viewStep(){
+  const s=STEPS.find(x=>x.id===activeStep), c=s.cards[cardIdx];
+  let h=`<button class="btn ghost" onclick="activeStep=null;render()">← Parcours</button>
+  <h2 style="margin-top:14px">Étape ${s.id} — ${s.title}</h2><p class="muted">Carte ${cardIdx+1} / ${s.cards.length}</p>
+  <div class="prog"><div style="width:${Math.round(cardIdx/s.cards.length*100)}%"></div></div><div class="card">`;
+  if(c.type==="memo"){
+    h+=`<span class="tag">${c.tag}</span><h2>${c.title}</h2><div class="body">${esc(c.body)}</div>`;
+    if(c.tip)h+=`<div class="tip">💡 ${esc(c.tip)}</div>`;
+  }else if(c.type==="qcm"){
+    h+=`<span class="tag green">QCM</span><h2>${esc(c.prompt)}</h2>`;
+    const a=answered[cardIdx];
+    c.options.forEach((o,i)=>{
+      let cls="opt"; if(a!==undefined){if(i===c.answer)cls+=" good";else if(i===a)cls+=" bad"}
+      h+=`<button class="${cls}" ${a!==undefined?"disabled":""} onclick="answerQcm(${i})">${esc(o)}</button>`;
+    });
+    if(a!==undefined)h+=`<div class="explain ${a===c.answer?"good":"bad"}">${a===c.answer?"✓ ":"✗ "}${esc(c.explain)}</div>`;
+  }else if(c.type==="input"){
+    h+=`<span class="tag green">À écrire</span><h2>${esc(c.prompt)}</h2>`;
+    const a=answered[cardIdx];
+    if(a===undefined){
+      h+=`<input type="text" id="inp" placeholder="Ta réponse…" onkeydown="if(event.key==='Enter')answerInput()"><div class="row"><span></span><button class="btn" onclick="answerInput()">Valider</button></div>`;
+    }else{
+      h+=`<div class="explain ${a?"good":"bad"}">${a?"✓ Bonne réponse !":"✗ Pas tout à fait."} ${esc(c.explain)}</div>`;
+    }
+  }else if(c.type==="ardoise"){
+    h+=`<span class="tag dark">✏️ Ardoise</span><h2>${c.title}</h2><div class="body">${esc(c.prompt)}</div>`;
+    if(answered[cardIdx])h+=`<div class="explain good">${esc(c.answer)}</div>`;
+    else h+=`<div class="row"><span class="muted">Écris d'abord sur ton ardoise, puis vérifie.</span><button class="btn ghost" onclick="answered[${cardIdx}]=true;render()">Voir la correction</button></div>`;
+  }
+  h+=`</div><div class="row">`;
+  h+=cardIdx>0?`<button class="btn ghost" onclick="cardIdx--;render()">← Précédent</button>`:`<span></span>`;
+  if(cardIdx<s.cards.length-1)h+=`<button class="btn" onclick="cardIdx++;render()">Suivant →</button>`;
+  else h+=`<button class="btn" onclick="finishStep()">Terminer l'étape ✓</button>`;
+  return h+"</div>";
+}
+function answerQcm(i){
+  const c=STEPS.find(x=>x.id===activeStep).cards[cardIdx];
+  answered[cardIdx]=i; if(i===c.answer)progress.right++;else progress.wrong++; save(); render();
+}
+function answerInput(){
+  const c=STEPS.find(x=>x.id===activeStep).cards[cardIdx];
+  const v=norm(document.getElementById("inp").value);
+  const ok=c.accept.some(a=>norm(a)===v);
+  answered[cardIdx]=ok; if(ok)progress.right++;else progress.wrong++; save(); render();
+}
+function finishStep(){
+  if(!progress.done.includes(activeStep))progress.done.push(activeStep);
+  save(); activeStep=null; render();
+}
+function viewFiches(){
+  let h=`<h2>Fiches de révision</h2><p class="muted">Les tableaux du cours, à relire et à réciter sur ardoise.</p>`;
+  for(const f of FICHES){
+    h+=`<div class="card"><details><summary>${f.title}</summary><table>`;
+    for(const r of f.rows)h+=`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`;
+    h+=`</table></details></div>`;
+  }
+  return h;
+}
+function viewExam(){
+  if(!exam){
+    return `<h2>Examen blanc</h2><div class="card"><p class="body">${EXAM.length} questions de QCM sur toute la morphologie lexicale, comme au partiel. Réponds sans regarder les fiches, ardoise à côté pour décomposer les mots.</p>
+    ${progress.best!==null?`<p class="muted">Meilleur score : ${progress.best} / ${EXAM.length}</p>`:""}
+    <div class="row"><span></span><button class="btn" onclick="startExam()">Commencer l'examen</button></div></div>`;
+  }
+  if(exam.i>=exam.qs.length){
+    return `<h2>Résultat</h2><div class="card"><div class="score">${exam.score} / ${exam.qs.length}</div>
+    <p class="body" style="text-align:center">${exam.score>=12?"Excellent, tu es prêt pour lundi !":exam.score>=9?"Bien ! Encore un passage sur les fiches et ce sera solide.":"Repasse par les étapes du parcours, ardoise à la main, puis retente l'examen."}</p>
+    <div class="row"><button class="btn ghost" onclick="exam=null;render()">Retour</button><button class="btn" onclick="startExam()">Refaire</button></div></div>`;
+  }
+  const q=exam.qs[exam.i];
+  let h=`<h2>Examen — question ${exam.i+1} / ${exam.qs.length}</h2><div class="prog"><div style="width:${Math.round(exam.i/exam.qs.length*100)}%"></div></div><div class="card"><h2>${esc(q.q)}</h2>`;
+  q.o.forEach((o,i)=>{
+    let cls="opt"; if(exam.answered!==null){if(i===q.a)cls+=" good";else if(i===exam.answered)cls+=" bad"}
+    h+=`<button class="${cls}" ${exam.answered!==null?"disabled":""} onclick="answerExam(${i})">${esc(o)}</button>`;
+  });
+  if(exam.answered!==null)h+=`<div class="row"><span></span><button class="btn" onclick="exam.i++;exam.answered=null;render()">Suivant →</button></div>`;
+  return h+"</div>";
+}
+function startExam(){
+  const qs=[...EXAM].sort(()=>Math.random()-.5);
+  exam={qs,i:0,score:0,answered:null}; render();
+}
+function answerExam(i){
+  const q=exam.qs[exam.i]; exam.answered=i;
+  if(i===q.a){exam.score++;progress.right++}else progress.wrong++;
+  if(exam.i===exam.qs.length-1 && (progress.best===null||exam.score>progress.best))progress.best=exam.score;
+  save(); render();
+}
+render();
+</script>
+</body>
+</html>
