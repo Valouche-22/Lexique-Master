@@ -3222,7 +3222,8 @@ function shuffleCard(card) {
       })
     };
   }
-  if (card.type === 'duel' && card.sentenceA && card.sentenceB && Math.random() < 0.5) {
+  if (card.type === 'duel' && card.sentenceA && card.sentenceB) {
+    if (Math.random() >= 0.5) return card;
     const swapAB = (s) => (typeof s === 'string'
       ? s.replace(/phrase A/g, 'phrase ').replace(/phrase B/g, 'phrase A').replace(/phrase /g, 'phrase B')
          .replace(/Phrase A/g, 'Phrase ').replace(/Phrase B/g, 'Phrase A').replace(/Phrase /g, 'Phrase B')
