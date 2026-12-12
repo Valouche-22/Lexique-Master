@@ -49,6 +49,10 @@ import {
 // Même schémas que GrammaMaître. Contenu fidèle au cours de Marie Camara
 // (ISFEC Bretagne) et aux fiches 16 et 41.
 // ============================================================================
+// LexiMaître — Données lexique (morphologie lexicale)
+// Même schémas que GrammaMaître. Contenu fidèle au cours de Marie Camara
+// (ISFEC Bretagne) et aux fiches 16 et 41.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -412,7 +416,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 1',
         title: 'La morphologie lexicale et les morphèmes',
-        body: '• MORPHOLOGIE LEXICALE : discipline qui étudie la structure et la formation des mots. Du grec morphé (« forme ») + logos (« traité ») ; le mot allemand Morphologie a été créé en 1790 par Goethe.\n\n• MORPHÈME : plus petite unité de signification que l\'on peut isoler (dé- dans défaire).\n• Lexical LIBRE : autonome (chanter dans déchanter).\n• Lexical LIÉ : soudé à un autre morphème (spir- dans respirer).\n• Grammatical FLEXIONNEL : genre, nombre, personne, temps.\n• Grammatical DÉRIVATIONNEL : affixes (préfixes et suffixes).\n\n• Mot SIMPLE : un seul morphème lexical (terre, fer). Mot COMPLEXE : plusieurs morphèmes (déchanter, automobile).',
+        body: '• MORPHOLOGIE LEXICALE : discipline qui étudie la structure et la formation des mots. Du grec morphé (« forme ») + logos (« traité ») ; le mot allemand Morphologie a été créé en 1790 par Goethe.\n\n• MORPHÈME : plus petite unité de signification que l\'on peut isoler (dé- dans défaire).\n• Lexical LIBRE : autonome (chanter dans déchanter).\n• Lexical LIÉ : soudé à un autre morphème (spir- dans respirer).\n• Grammatical FLEXIONNEL : il marque seulement le genre, le nombre, la personne ou le temps, sans créer un mot nouveau (-s du pluriel, -ons de chantons).\n• Grammatical DÉRIVATIONNEL : il sert à fabriquer un mot nouveau. Ce sont les AFFIXES : le PRÉFIXE, placé devant le mot (dé- dans défaire), et le SUFFIXE, placé derrière ( -eur dans chanteur).\n\n• Mot SIMPLE : un seul morphème lexical (terre, fer). Mot COMPLEXE : plusieurs morphèmes (déchanter, automobile).',
         tip: 'Astuce : si tu peux couper le mot en morceaux qui ont chacun un sens, c\'est un mot complexe.'
       },
       {
@@ -477,7 +481,7 @@ const STEPS_DATA = [
         type: 'qcm',
         natureId: 'morpheme',
         prompt: '« Automobile » est un mot...',
-        options: ['Simple', 'Complexe', 'Figé'],
+        options: ['Simple', 'Complexe', 'Invariable'],
         answer: 1,
         hint: 'Auto- + mobile : combien de morphèmes ?',
         explanationRight: 'Exact ! Deux morphèmes lexicaux : mot complexe, formé par composition savante.',
@@ -508,7 +512,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 2',
         title: 'Composer un mot nouveau',
-        body: '• COMPOSITION : associer deux morphèmes lexicaux pour former un mot nouveau, avec un sens propre.\n\n• SAVANTE : morphèmes grecs ou latins (automobile, généalogie, carnivore, géologie, monothéisme, quadrupède).\n• COURANTE : morphèmes lexicaux français (poisson-chat, rouge-gorge, portefeuille, gendarme, pourboire, nouveau-né, passepartout, presqu\'île, vivre-ensemble, après-midi).',
+        body: '• COMPOSITION : associer deux morphèmes lexicaux (deux morceaux qui portent chacun une idée) pour former un mot nouveau, avec un sens propre, c\'est-à-dire un sens nouveau, à lui : un rouge-gorge est un oiseau, pas une gorge rouge.\n\n• SAVANTE : morphèmes grecs ou latins (automobile, généalogie, carnivore, géologie, monothéisme, quadrupède).\n• COURANTE : morphèmes lexicaux français (poisson-chat, rouge-gorge, portefeuille, gendarme, pourboire, nouveau-né, passepartout, presqu\'île, vivre-ensemble, après-midi).',
         tip: 'Le sens du composé est propre : un rouge-gorge est un oiseau, pas une gorge rouge.'
       },
       {
@@ -602,7 +606,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 3',
         title: 'Structures et écritures des composés, locutions',
-        body: '• STRUCTURES : nom+nom (poisson-chat), nom+préposition+nom (pomme de terre), nom+adjectif (coffre-fort), adjectif+nom (rouge-gorge), verbe+nom (portefeuille), préposition+nom (pourboire), préposition+verbe (sous-entendre), adjectif+adjectif (aigre-doux), adverbe+adjectif (tout-puissant).\n\n• ÉCRITURES : soudés (portemanteau, contretemps), trait d\'union (timbre-poste, chef-d\'œuvre), préposition (chemin de fer, machine à laver), juxtaposés (chaise longue, compte rendu).\n\n• LOCUTIONS figées : verbales (marcher sur des œufs), adverbiales (peut-être), prépositionnelles (à côté de), conjonctives (parce que, bien que).\n\n• PLURIEL : seuls le nom et l\'adjectif prennent la marque si le sens le permet (choux-fleurs, grands-mères), mais couvre-lits, timbres-poste, gratte-ciel.',
+        body: '• STRUCTURES : nom+nom (poisson-chat), nom+préposition+nom (pomme de terre), nom+adjectif (coffre-fort), adjectif+nom (rouge-gorge), verbe+nom (portefeuille), préposition+nom (pourboire), préposition+verbe (sous-entendre), adjectif+adjectif (aigre-doux), adverbe+adjectif (tout-puissant).\n\n• ÉCRITURES : soudés (portemanteau, contretemps), trait d\'union (timbre-poste, chef-d\'œuvre), préposition (chemin de fer, machine à laver), juxtaposés (chaise longue, compte rendu).\n\n• LOCUTION : un groupe de mots figé, soudé, qui fonctionne comme un seul mot et dont le sens ne se devine pas mot à mot. Verbale = elle joue le rôle d\'un verbe (marcher sur des œufs) ; adverbiale = d\'un adverbe (peut-être) ; prépositionnelle = d\'une préposition (à côté de) ; conjonctive = d\'une conjonction (parce que, bien que).\n• JUXTAPOSÉS : deux mots simplement posés côte à côte, sans trait d\'union ni préposition (chaise longue).\n\n• PLURIEL : seuls le nom et l\'adjectif prennent la marque si le sens le permet (choux-fleurs, grands-mères), mais couvre-lits, timbres-poste, gratte-ciel.',
         tip: 'Pour le pluriel, demande-toi ce qui peut varier : un nom ou un adjectif, jamais un verbe ni une préposition.'
       },
       {
@@ -630,7 +634,7 @@ const STEPS_DATA = [
       {
         type: 'clickword',
         natureId: 'locution',
-        prompt: 'Clique sur la LOCUTION verbale :',
+        prompt: 'Clique sur le groupe figé qui joue le rôle d\'un verbe (la locution verbale) :',
         tokens: ['marcher vite', 'marcher sur des œufs', 'marcher dans la rue', 'marcher le matin'],
         correctIndex: 1,
         hint: 'Cherche le groupe figé dont le sens ne se déduit pas mot à mot.',
@@ -641,7 +645,7 @@ const STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'locution',
-        prompt: '« À côté de » est une locution...',
+        prompt: '« À côté de » joue le rôle d\'une préposition : c\'est une locution...',
         options: ['Verbale', 'Adverbiale', 'Prépositionnelle', 'Conjonctive'],
         answer: 2,
         hint: 'Elle introduit un complément, comme une préposition.',
@@ -710,7 +714,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 4',
         title: 'Dériver : radical, affixes, famille',
-        body: '• DÉRIVATION : ajouter des affixes (préfixes et/ou suffixes) à un radical.\n• FAMILLE DE MOTS : tous les mots formés sur un même radical, véhiculant la même idée (port- : portable, emporter, transport ; form- : formation, déformer, uniforme ; chant/cant- : chanteur, cantatrice ; terr- : terrain, atterrir ; nom- : prénom, pronom).\n• ALLOMORPHES : le radical change de forme (chant/cant, mer/mar) sans changer de famille.\n• Radical, base, racine désignent le noyau de sens du mot.',
+        body: '• DÉRIVATION : fabriquer un mot nouveau en ajoutant un préfixe (devant) et/ou un suffixe (derrière) à un RADICAL, le noyau du mot qui porte l\'idée de base (port- dans portable).\n• FAMILLE DE MOTS : tous les mots formés sur un même radical, véhiculant la même idée (port- : portable, emporter, transport ; form- : formation, déformer, uniforme ; chant/cant- : chanteur, cantatrice ; terr- : terrain, atterrir ; nom- : prénom, pronom).\n• ALLOMORPHES : le même radical sous deux formes différentes (chant/cant, mer/mar), mais toujours la même famille.\n• Radical, base, racine désignent le noyau de sens du mot.',
         tip: 'Même radical ET même idée : les deux conditions pour une famille.'
       },
       {
@@ -763,7 +767,7 @@ const STEPS_DATA = [
         word: 'marin / mère',
         sentenceA: 'Le marin regarde la mer.',
         sentenceB: 'Sa mère prépare le repas.',
-        prompt: 'Dans quelle phrase le mot en gras appartient-il à la famille mer/mar- ?',
+        prompt: 'Dans quelle phrase le mot « marin » ou « mère » appartient-il à la famille de la mer (mer/mar-) ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
         hint: 'Marin et mer partagent l\'idée de la mer (allomorphes mar-/mer-). Mère désigne un parent : autre famille, malgré la ressemblance de forme.',
@@ -805,7 +809,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 5',
         title: 'Préfixe = sens, suffixe = nature',
-        body: '• Le PRÉFIXE (précédent) modifie le SENS du mot (négation, intensité, réciprocité...). La nature reste identique : nom → prénom (toujours un nom).\n• Le SUFFIXE (suivant) modifie la NATURE du mot (adjectif, nom, adverbe, verbe). Le sens de base reste le même : nom → nominatif (adjectif).\n• Modifications au contact : in- devient im-/il-/ir- (impossible, illisible, irréel), consonne doublée (apposer), m devant m/b/p (combattre, comprendre).',
+        body: '• Le PRÉFIXE (précédent) modifie le SENS du mot (négation, intensité, réciprocité...). La nature reste identique : nom → prénom (toujours un nom).\n• Le SUFFIXE (suivant) modifie la NATURE du mot, c\'est-à-dire sa classe grammaticale : nom, adjectif, verbe ou adverbe. Le sens de base reste le même : nom → nominatif (adjectif).\n• Modifications au contact : in- devient im-/il-/ir- (impossible, illisible, irréel), consonne doublée (apposer), m devant m/b/p (combattre, comprendre).',
         tip: 'Préfixe = sens. Suffixe = nature. C\'est LA distinction à savoir par cœur.'
       },
       {
@@ -902,7 +906,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 6',
         title: 'Créer des mots autrement',
-        body: '• CONVERSION : change de classe sans changer de forme (le manger, un jeune).\n• TRONCATION : mot raccourci (ordi, manif, métro, psy, appart).\n• SIGLAISON : initiales (SPA, PDG, BD, SNCF, ONU).\n• MOT-VALISE : fusion de deux mots (courriel, Brexit, bistronomie, burkini, attachiant).\n• EMPRUNT : mot d\'une autre langue (job, slalom, pizza, sandwich).\n• DOUBLET : même ancêtre, deux formes (ministère / métier, du latin ministerium).\n• Accent circonflexe étymologique : trace d\'un ancien s (ancêtre, forêt). Suffixe zéro : un vol, un cri.',
+        body: '• CONVERSION : le mot change de classe grammaticale (de nature) sans changer de forme (le manger : un verbe devenu nom).\n• TRONCATION : mot raccourci (ordi, manif, métro, psy, appart).\n• SIGLAISON : initiales (SPA, PDG, BD, SNCF, ONU).\n• MOT-VALISE : fusion de deux mots (courriel, Brexit, bistronomie, burkini, attachiant).\n• EMPRUNT : mot d\'une autre langue (job, slalom, pizza, sandwich).\n• DOUBLET : même ancêtre, deux formes (ministère / métier, du latin ministerium).\n• Accent circonflexe étymologique : trace d\'un ancien s (ancêtre, forêt). Suffixe zéro : un vol, un cri.',
         tip: 'Mot-valise = deux mots fusionnés ; sigle = initiales ; troncation = fin coupée.'
       },
       {
@@ -987,14 +991,14 @@ const STEPS_DATA = [
   {
     id: 7,
     title: 'Pièges — Dérivation ou composition ?',
-    subtitle: 'Fiche 41 exercices 1 et 2, les confusions classiques',
+    subtitle: 'Dérivation ou composition : les confusions classiques',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Étape 7',
         title: 'Ne plus confondre',
         body: '• DÉRIVATION : radical + affixes (impossible, gentillesse, mécontent, chantonner, rappeler, courageux, épuisement, désordre, survenir).\n• COMPOSITION : deux morphèmes lexicaux (presqu\'île, carnivore, vivre-ensemble, après-midi, géologie, gendarme, pourboire, nouveau-né, passepartout, quadrupède, monothéisme).\n• Test : si tu peux isoler deux morphèmes lexicaux (savants ou français), c\'est une composition ; si c\'est radical + préfixe/suffixe, une dérivation.',
-        tip: 'Fiche 41 exercice 1 : c\'est exactement ce tri qu\'on te demandera.'
+        tip: 'Le test : deux morphèmes lexicaux, ou radical + affixes ?'
       },
       {
         type: 'qcm',
@@ -1013,7 +1017,7 @@ const STEPS_DATA = [
         prompt: '« Chantonner » est formé par...',
         options: ['Composition', 'Dérivation par suffixe', 'Troncation'],
         answer: 1,
-        hint: 'Chant- + -onner, suffixe diminutif.',
+        hint: 'Chant- + -onner : -onner dit « en petit, doucement » (suffixe diminutif).',
         explanationRight: 'Exact ! Chant- + suffixe -onner : dérivation.',
         explanationWrong: 'Un seul morphème lexical (chant) + un suffixe : dérivation.',
         testTip: 'Suffixe diminutif = dérivation.'
@@ -1036,7 +1040,7 @@ const STEPS_DATA = [
         options: ['Un préfixe seulement', 'Un suffixe seulement', 'Un préfixe et un suffixe'],
         answer: 2,
         hint: 'A- (privation) + pesant + -eur.',
-        explanationRight: 'Exact ! A- (sans) + pes- + -eur : préfixe et suffixe (fiche 41 exercice 2).',
+        explanationRight: 'Exact ! A- (sans) + pes- + -eur : préfixe et suffixe.',
         explanationWrong: 'Il y a un affixe des deux côtés : a- devant, -eur derrière.',
         testTip: 'Affixes des deux côtés.'
       },
@@ -1068,7 +1072,7 @@ const STEPS_DATA = [
       {
         type: 'ardoise',
         natureId: 'derivation',
-        title: 'Exercice sur ardoise — Fiche 41 exercice 1',
+        title: 'Exercice sur ardoise — Dérivation ou composition ?',
         prompt: 'Classe en deux colonnes : impossible, mécontent, presqu\'île, courageux, géologie, nouveau-né, désordre, monothéisme, survenir, vivre-ensemble.',
         checklist: [
           'Dérivation : impossible, mécontent, courageux, désordre, survenir',
@@ -1081,14 +1085,14 @@ const STEPS_DATA = [
   {
     id: 8,
     title: 'Pièges et bilan de vérification',
-    subtitle: 'L\'exercice de vérification du cours, comme au partiel',
+    subtitle: 'Tout mélangé, comme le jour de l\'évaluation',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Étape 8',
-        title: 'Le bilan du cours',
-        body: '• Savoir définir : morphologie lexicale, morphème, composition (savante/courante), locution, dérivation, radical, famille de mots, préfixe, suffixe, conversion, troncation, siglaison, mot-valise, emprunt, doublet.\n• Savoir faire : décomposer un mot, donner sa famille, classer un procédé, deviner un sens par le préfixe et une classe par le suffixe.\n• Vérification du cours : décomposer ministrable, administrateur, ressemblance, livreur, livraison ; familles ministr- et livr- ; composés grand-père, généalogie, c\'est-à-dire ; emprunts job, slalom, pizza ; doublet ministère/métier.',
-        tip: 'Si tu sais faire la vérification du cours sans regarder, tu es prêt pour lundi.'
+        title: 'Le bilan à savoir',
+        body: '• Savoir définir : morphologie lexicale, morphème, composition (savante/courante), locution, dérivation, radical, famille de mots, préfixe, suffixe, conversion, troncation, siglaison, mot-valise, emprunt, doublet.\n• Savoir faire : décomposer un mot, donner sa famille, classer un procédé, deviner un sens par le préfixe et une classe par le suffixe.\n• À savoir décomposer : ministrable, administrateur, ressemblance, livreur, livraison ; familles ministr- et livr- ; composés grand-père, généalogie, c\'est-à-dire ; emprunts job, slalom, pizza ; doublet ministère/métier.',
+        tip: 'Si tu sais tout faire de mémoire, sans regarder les mémos, tu es prêt.'
       },
       {
         type: 'qcm',
@@ -1119,18 +1123,18 @@ const STEPS_DATA = [
         tokens: ['livreur', 'grand-père', 'livraison', 'ministrable'],
         correctIndex: 1,
         hint: 'Grand + père : deux mots.',
-        explanationRight: 'Exact ! Grand-père est un composé courant, comme dans la vérification du cours.',
+        explanationRight: 'Exact ! Grand-père est un composé courant : grand + père.',
         explanationWrong: 'Livreur, livraison et ministrable sont des dérivés. Grand-père est composé.',
         testTip: 'Deux mots = composé.'
       },
       {
         type: 'qcm',
         natureId: 'doublet_emprunt',
-        prompt: 'Dans la vérification du cours, « job, slalom, pizza » sont...',
+        prompt: '« Job », « slalom » et « pizza » sont...',
         options: ['Des doublets', 'Des emprunts', 'Des mots-valises'],
         answer: 1,
         hint: 'Venu d\'autres langues.',
-        explanationRight: 'Exact ! Ce sont les trois emprunts de la vérification du cours.',
+        explanationRight: 'Exact ! Ce sont trois emprunts, venus d\'autres langues.',
         explanationWrong: 'Ils viennent de l\'anglais, du norvégien et de l\'italien : emprunts.',
         testTip: 'Autres langues = emprunts.'
       },
@@ -1155,15 +1159,15 @@ const STEPS_DATA = [
         options: ['Un dérivé', 'Un composé savant', 'Une locution'],
         answer: 1,
         hint: 'Géné- + -logie, grec.',
-        explanationRight: 'Exact ! Morphèmes grecs : composition savante, comme dans la vérification du cours.',
+        explanationRight: 'Exact ! Morphèmes grecs : composition savante.',
         explanationWrong: 'Géné- et -logie sont deux morphèmes savants : composition.',
         testTip: '-logie = savante.'
       },
       {
         type: 'ardoise',
         natureId: 'general',
-        title: 'Exercice sur ardoise — Vérification du cours',
-        prompt: 'Page blanche, comme dans le cours : décompose ministrable, administrateur, ressemblance, livreur, livraison ; donne deux familles de mots, trois mots composés, trois emprunts et un doublet.',
+        title: 'Exercice sur ardoise — Bilan complet',
+        prompt: 'Page blanche, de mémoire : décompose ministrable, administrateur, ressemblance, livreur, livraison ; donne deux familles de mots, trois mots composés, trois emprunts et un doublet.',
         checklist: [
           'ministr-able, ad-ministr-ateur, res-sembl-ance, livr-eur, livr-aison',
           'Familles : ministr- (ministère, ministre) et livr- (livrer, livraison)',
@@ -1171,7 +1175,7 @@ const STEPS_DATA = [
           'Emprunts : job, slalom, pizza',
           'Doublet : ministère / métier'
         ],
-        tip: 'C\'est l\'exercice de vérification exact du cours de ta professeure.'
+        tip: 'Tout est dans les étapes précédentes : à toi de le refaire de mémoire.'
       }
     ]
   }
@@ -1633,7 +1637,7 @@ const EXAM_BANK_L2_S2 = [
     options: ['Composition', 'Dérivation', 'Troncation', 'Sigle'],
     answer: 1,
     hint: 'Chant- + -onner.',
-    expRight: 'Suffixe diminutif : dérivation.',
+    expRight: 'Suffixe diminutif (-onner, « en petit, doucement ») : dérivation.',
     expWrong: 'Radical + suffixe.',
     testTip: '-onner diminutif.'
   },
@@ -1837,7 +1841,7 @@ const PHRASES_SHEETS = [
     name: 'Les Suffixes formant des noms',
     shortName: 'Suffixes noms',
     category: 'type',
-    summary: 'Action, métier, qualité, diminutif : le suffixe annonce un nom.',
+    summary: 'Action, métier, qualité, ou « en petit » (diminutif) : le suffixe annonce un nom.',
     pitfalls: '-ment forme des noms d\'action (rangement) mais aussi des adverbes (lentement) : regarde la classe du mot entier.',
     items: [
       {
@@ -1877,7 +1881,7 @@ const PHRASES_SHEETS = [
     name: 'Les Suffixes formant des adjectifs',
     shortName: 'Suffixes adjectifs',
     category: 'forme',
-    summary: 'Possibilité, origine, possession, aptitude : le suffixe annonce un adjectif.',
+    summary: 'Que l\'on peut, origine, plein de, qui a le don : le suffixe annonce un adjectif.',
     pitfalls: '-able/-ible dit « que l\'on peut » : lisible = que l\'on peut lire. C\'est le suffixe des contraires en in- (illisible).',
     items: [
       {
@@ -2019,7 +2023,7 @@ const PHRASES_SHEETS = [
         example: 'observation = nom.'
       },
       {
-        title: 'Bilan du cours',
+        title: 'Bilan : analyser un mot',
         desc: 'ministrable, administrateur, ressemblance, livreur, livraison',
         words: 'ministr-able, ad-ministr-ateur, res-sembl-ance',
         example: 'livr-eur, livr-aison.'
@@ -2075,14 +2079,14 @@ const PHRASES_STEPS_DATA = [
   {
     id: 1,
     title: 'Préfixes de négation et de temps',
-    subtitle: 'in-, dé-, mé-, pré-, post-, re- : fiche 16 exercice 4',
+    subtitle: 'in-, dé-, mé- disent le contraire ; pré-, post-, re- disent le temps',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Préfixes 1',
         title: 'Négation et temps',
         body: '• NÉGATION : a-/an- (anormal), in-/im-/il-/ir- (inégal, impossible, illégal, irréel), dé-/dés-/dis- (défaire, désaccord), mal-/mé- (malaise, mécontent), non- (non-lieu), anti-/contre- (antivol, contredire).\n• TEMPS : pré-/anté- avant (prénom, antérieur), post- après (posthume), re-/ré- à nouveau (refaire, réagir).\n• Formes de in- : im- devant m/b/p, il- devant l, ir- devant r, consonne doublée.',
-        tip: 'Fiche 16 exercice 4 : ajouter in- à onze adjectifs, c\'est l\'exercice type.'
+        tip: 'Attention à la forme de in- : im- devant m/b/p, il- devant l, ir- devant r.'
       },
       {
         type: 'qcm',
@@ -2121,7 +2125,7 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'prefixes_negation',
         sentence: 'Un résultat illégal et irréel.',
-        prompt: 'Analyse les deux préfixes :',
+        prompt: 'Pour chaque mot, que veut dire le préfixe ?',
         axes: [
           {
             label: 'Illégal : préfixe',
@@ -2142,7 +2146,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'prefixes_negation',
-        prompt: 'Antonyme de « accord » par préfixe (fiche 41) ?',
+        prompt: 'Quel est le contraire de « accord », formé avec un préfixe ?',
         options: ['Inaccord', 'Désaccord', 'Méaccord'],
         answer: 1,
         hint: 'Dés- marque la séparation, le contraire.',
@@ -2167,7 +2171,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'ardoise',
         natureId: 'prefixes_negation',
-        title: 'Exercice sur ardoise — Fiche 16 exercice 4',
+        title: 'Exercice sur ardoise — Le contraire avec in-',
         prompt: 'Ajoute in- à ces adjectifs sur ton ardoise : croyable, lisible, possible, moral, faisable, transportable, dicible, visible, légal, imitable, patient.',
         checklist: [
           'incroyable, illisible, impossible, immoral',
@@ -2227,7 +2231,7 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'prefixes_quantite',
         sentence: 'Une hypertension et une hypotension.',
-        prompt: 'Analyse les deux préfixes :',
+        prompt: 'Pour chaque mot, que veut dire le préfixe ?',
         axes: [
           {
             label: 'Hyper-',
@@ -2291,22 +2295,22 @@ const PHRASES_STEPS_DATA = [
   {
     id: 3,
     title: 'Suffixes formant des noms',
-    subtitle: 'Action, métier, qualité, diminutif : fiche 16 exercice 11',
+    subtitle: 'Des noms pour une action, un métier, une qualité, ou en petit',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Suffixes 1',
         title: 'Former des noms',
-        body: '• ACTION/RÉSULTAT : -ade, -age, -aison, -ation/-ition, -ance/-ence, -ment, -ure (baignade, voyage, liaison, observation, élégance, rangement, blessure).\n• MÉTIER : -aire, -ateur, -eur, -ien, -ier (bibliothécaire, acteur, fermière, magicien).\n• QUALITÉ : -ie, -esse, -eur, -ise, -té (perfidie, hardiesse, douceur, franchise, loyauté).\n• DIMINUTIF : -eau, -et, -iche, -ille, -in, -on, -ot (lionceau, chaton, portillon). PÉJORATIF : -aille, -ard, -asse, -âtre.\n• LIEU -erie/-oir, CONTENU -ée, DOCTRINE -isme, NATIONALITÉ -ais/-ois/-ien, VÉGÉTAUX -ier (pommier).',
+        body: 'D\'abord, les mots simples : un NOM D\'ACTION désigne l\'action ou son résultat (observation) ; un NOM DE MÉTIER désigne la personne qui fait le travail (fermière) ; un NOM DE QUALITÉ désigne la qualité d\'être quelque chose (gentillesse = la qualité d\'être gentil) ; un DIMINUTIF dit « en petit » (chaton = petit chat) ; un PÉJORATIF dit « en mauvais, en méprisable ».\n• ACTION/RÉSULTAT : -ade, -age, -aison, -ation/-ition, -ance/-ence, -ment, -ure (baignade, voyage, liaison, observation, élégance, rangement, blessure).\n• MÉTIER : -aire, -ateur, -eur, -ien, -ier (bibliothécaire, acteur, fermière, magicien).\n• QUALITÉ : -ie, -esse, -eur, -ise, -té (perfidie, hardiesse, douceur, franchise, loyauté).\n• DIMINUTIF : -eau, -et, -iche, -ille, -in, -on, -ot (lionceau, chaton, portillon). PÉJORATIF : -aille, -ard, -asse, -âtre.\n• LIEU -erie/-oir, CONTENU -ée, DOCTRINE -isme, NATIONALITÉ -ais/-ois/-ien, VÉGÉTAUX -ier (pommier).',
         tip: 'Le suffixe te dit la classe : -tion, -esse, -ité annoncent un nom.'
       },
       {
         type: 'qcm',
         natureId: 'suffixes_noms',
-        prompt: 'Nom de qualité formé sur « gentil » avec un suffixe (fiche 16) ?',
+        prompt: 'Quel nom désigne la qualité d\'être gentil ?',
         options: ['Gentillesse', 'Gentiment', 'Gentil'],
         answer: 0,
-        hint: 'Suffixe de qualité -esse.',
+        hint: 'Gentil + -esse : le suffixe -esse forme un nom qui désigne une qualité.',
         explanationRight: 'Exact ! Gentil + -esse = gentillesse, nom de qualité.',
         explanationWrong: 'Gentiment est un adverbe et gentil un adjectif. Le nom de qualité en -esse est gentillesse.',
         testTip: '-esse = qualité.'
@@ -2314,7 +2318,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_noms',
-        prompt: 'Nom formé sur « observer » ?',
+        prompt: 'Quel nom désigne l\'action d\'observer ?',
         options: ['Observable', 'Observation', 'Observant'],
         answer: 1,
         hint: '-ation forme des noms d\'action.',
@@ -2325,7 +2329,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'clickword',
         natureId: 'suffixes_noms',
-        prompt: 'Clique sur le nom de MÉTIER :',
+        prompt: 'Clique sur le nom qui désigne un métier (la personne qui fait le travail) :',
         tokens: ['douceur', 'fermière', 'blessure', 'bouchée'],
         correctIndex: 1,
         hint: 'Qui fait le travail de la ferme ?',
@@ -2337,16 +2341,16 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'suffixes_noms',
         sentence: 'Une observation et une gentillesse.',
-        prompt: 'Analyse les deux suffixes :',
+        prompt: 'Que désigne chaque nom ?',
         axes: [
           {
-            label: 'Observation : -ation',
-            options: ['Nom d\'action', 'Nom de qualité'],
+            label: '« Observation » désigne...',
+            options: ['Une action', 'Une qualité'],
             answer: 0
           },
           {
-            label: 'Gentillesse : -esse',
-            options: ['Nom d\'action', 'Nom de qualité'],
+            label: '« Gentillesse » désigne...',
+            options: ['Une action', 'Une qualité'],
             answer: 1
           }
         ],
@@ -2358,8 +2362,8 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_noms',
-        prompt: '« Chaton » contient un suffixe...',
-        options: ['De métier', 'Diminutif', 'De qualité'],
+        prompt: 'Dans « chaton », le suffixe -on sert à dire...',
+        options: ['Un métier', 'En petit (diminutif)', 'Une qualité'],
         answer: 1,
         hint: 'Petit chat.',
         explanationRight: 'Exact ! -on est un suffixe diminutif, comme lionceau, portillon.',
@@ -2383,8 +2387,8 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'ardoise',
         natureId: 'suffixes_noms',
-        title: 'Exercice sur ardoise — Fiche 16 exercice 11',
-        prompt: 'Propose un nom à partir de : agir, cuire, gentil, gercer, élégant, mordre, observer, griller, cavaler, arrogant. Écris le suffixe à chaque fois.',
+        title: 'Exercice sur ardoise — Former des noms',
+        prompt: 'Forme un nom à partir de chaque mot : agir, cuire, gentil, gercer, élégant, mordre, observer, griller, cavaler, arrogant. Écris le suffixe à chaque fois.',
         checklist: [
           'action (-tion), cuisson (-son), gentillesse (-esse), gerçure (-ure)',
           'élégance (-ance), morsure (-ure), observation (-ation)',
@@ -2403,13 +2407,13 @@ const PHRASES_STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Suffixes 2',
         title: 'Former adjectifs et verbes',
-        body: '• ADJECTIFS : possibilité -able/-ible/-uble (aimable, lisible, soluble) ; origine/relatif -ain/-aire/-al/-el/-é/-ique (légendaire, convivial, chimique) ; possession/abondance -é/-eux/-u (ailé, pierreux, bossu) ; aptitude -if/-ive/-ile (expressif, fragile) ; superlatif -issime (richissime) ; diminutif -et/-ichon/-ot.\n• VERBES : rendre/devenir -fier/-ir (blanchir, vérifier) ; agir en -iser (scandaliser) ; action -oyer (tutoyer) ; diminutif/péjoratif -ailler/-eler/-eter/-iller/-oter/-asser (discutailler, voleter, rêvasser).',
-        tip: 'Fiche 16 exercice 9 : former des adjectifs, c\'est ce répertoire qu\'il faut.'
+        body: 'D\'abord, les mots simples : POSSIBILITÉ = que l\'on peut (lisible = que l\'on peut lire) ; ABONDANCE = plein de (pierreux = plein de pierres) ; APTITUDE = qui a le don, la capacité (expressif) ; SUPERLATIF = au plus haut point (richissime = très riche) ; PÉJORATIF = en mauvais, sans sérieux (rêvasser = rêver mollement).\n• ADJECTIFS : possibilité -able/-ible/-uble (aimable, lisible, soluble) ; origine/relatif -ain/-aire/-al/-el/-é/-ique (légendaire, convivial, chimique) ; possession/abondance -é/-eux/-u (ailé, pierreux, bossu) ; aptitude -if/-ive/-ile (expressif, fragile) ; superlatif -issime (richissime) ; diminutif -et/-ichon/-ot.\n• VERBES : rendre/devenir -fier/-ir (blanchir, vérifier) ; agir en -iser (scandaliser) ; action -oyer (tutoyer) ; diminutif/péjoratif -ailler/-eler/-eter/-iller/-oter/-asser (discutailler, voleter, rêvasser).',
+        tip: '-able = que l\'on peut ; -eux = plein de ; -if = qui a l\'aptitude.'
       },
       {
         type: 'qcm',
         natureId: 'suffixes_adjectifs',
-        prompt: 'Adjectif formé sur « merveille » (fiche 16) ?',
+        prompt: 'Quel adjectif, formé sur « merveille », dit qu\'on est plein d\'émerveillement ?',
         options: ['Merveilleuse', 'Merveiller', 'Merveillement'],
         answer: 0,
         hint: '-eux/-euse dit l\'abondance, la qualité.',
@@ -2420,7 +2424,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_adjectifs',
-        prompt: 'Adjectif en -able, « que l\'on peut fatiguer » ?',
+        prompt: 'Comment dit-on, avec le suffixe -able, « que l\'on peut fatiguer » ?',
         options: ['Fatigué', 'Fatigable', 'Fatigueur'],
         answer: 1,
         hint: '-able = que l\'on peut.',
@@ -2431,7 +2435,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'clickword',
         natureId: 'suffixes_verbes',
-        prompt: 'Clique sur le verbe en -iser :',
+        prompt: 'Clique sur le verbe formé avec le suffixe -iser :',
         tokens: ['blanchir', 'scandaliser', 'tutoyer', 'rêvasser'],
         correctIndex: 1,
         hint: 'Agir en, rendre semblable.',
@@ -2443,16 +2447,16 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'suffixes_adjectifs',
         sentence: 'Un texte lisible et un chemin pierreux.',
-        prompt: 'Analyse les deux suffixes :',
+        prompt: 'Que veut dire chaque adjectif ?',
         axes: [
           {
-            label: 'Lisible : -ible',
-            options: ['Possibilité', 'Possession/abondance'],
+            label: '« Lisible » veut dire...',
+            options: ['Que l\'on peut lire', 'Plein de pierres'],
             answer: 0
           },
           {
-            label: 'Pierreux : -eux',
-            options: ['Possibilité', 'Possession/abondance'],
+            label: '« Pierreux » veut dire...',
+            options: ['Que l\'on peut lire', 'Plein de pierres'],
             answer: 1
           }
         ],
@@ -2464,8 +2468,8 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'suffixes_verbes',
-        prompt: '« Rêvasser » contient un suffixe...',
-        options: ['De métier', 'Péjoratif', 'De possibilité'],
+        prompt: 'Dans « rêvasser », le suffixe -asser donne au verbe un sens...',
+        options: ['De métier', 'Péjoratif (en mauvais, sans sérieux)', 'De possibilité'],
         answer: 1,
         hint: 'Rêver mollement, sans sérieux.',
         explanationRight: 'Exact ! -asser est péjoratif, comme bavasser, traînasser.',
@@ -2489,8 +2493,8 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'ardoise',
         natureId: 'suffixes_adjectifs',
-        title: 'Exercice sur ardoise — Fiche 16 exercice 9',
-        prompt: 'Propose un adjectif à partir de : harmonie, nerf, merveille, plaire, fatigue, joie, soupçon, excès, envie, pore. Écris le suffixe.',
+        title: 'Exercice sur ardoise — Former des adjectifs',
+        prompt: 'Forme un adjectif à partir de chaque mot : harmonie, nerf, merveille, plaire, fatigue, joie, soupçon, excès, envie, pore. Écris le suffixe.',
         checklist: ['harmonieux, nerveux, merveilleux, plaisant, fatigable', 'joyeux, soupçonneux, excessif, envieux, poreux'],
         tip: 'Surtout des -eux, un -able, un -if, un -ant.'
       }
@@ -2504,9 +2508,9 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'memo',
         tag: 'Mémo — Familles',
-        title: 'Les grandes familles du cours',
+        title: 'Les grandes familles de mots',
         body: '• port- : portable, emporter, transport, porteur, rapport.\n• form- : formation, déformer, uniforme, formel, réforme.\n• chant/cant- : chanteur, chantonner, cantatrice, incantation.\n• tourn- : tourner, détour, tournée. terr- : terrain, atterrir, souterrain.\n• jour- : journal, journée, séjour. long- : prolonger, allonger, longueur.\n• mer/mar- : marin, maritime, outremer. nom- : prénom, pronom, nominatif, nommer.',
-        tip: 'Allomorphes : chant/cant et mer/mar sont la même famille sous deux formes.'
+        tip: 'Chant/cant et mer/mar : le même radical sous deux formes, donc la même famille.'
       },
       {
         type: 'qcm',
@@ -2545,7 +2549,7 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'familles_mots',
         sentence: 'Un marin et une cantatrice.',
-        prompt: 'Analyse les deux familles :',
+        prompt: 'À quelle famille appartient chaque mot ?',
         axes: [
           {
             label: 'Marin : famille',
@@ -2592,7 +2596,7 @@ const PHRASES_STEPS_DATA = [
         type: 'ardoise',
         natureId: 'familles_mots',
         title: 'Exercice sur ardoise — Familles en chaîne',
-        prompt: 'Écris 5 mots de la famille de terr-, 5 de nom-, 5 de jour-, sans regarder la fiche.',
+        prompt: 'Écris 5 mots de la famille de terr-, 5 de nom-, 5 de jour-, sans regarder le mémo.',
         checklist: [
           'terr- : terrain, atterrir, souterrain, terrestre, territoire',
           'nom- : prénom, pronom, nominatif, nommer, surnom',
@@ -2605,20 +2609,20 @@ const PHRASES_STEPS_DATA = [
   {
     id: 6,
     title: 'Analyse complète et décomposition',
-    subtitle: 'Préfixe + radical + suffixe, sens et classe, comme au partiel',
+    subtitle: 'Préfixe + radical + suffixe : le sens et la classe du mot',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Analyse',
         title: 'La méthode complète',
-        body: '• 1. Préfixe : quel sens ajouté ? (négation, temps, lieu, quantité...)\n• 2. Radical : quelle idée de base ? Quelle famille ?\n• 3. Suffixe : quelle classe ? (nom, adjectif, verbe, adverbe)\n• Exemples : in-vis-ible (négation + voir + adjectif de possibilité), pro-long-ation (en avant + long + nom d\'action), ad-ministr-ateur (vers + ministr- + nom de métier), res-sembl-ance, livr-eur, livr-aison.\n• Fiche 41 exercice 9 (Pouchkine) : défaillances, géographie, largeur, solidité, cerf-volant, ivre-mort, inexprimable.',
+        body: '• 1. Préfixe : quel sens ajouté ? (négation, temps, lieu, quantité...)\n• 2. Radical : quelle idée de base ? Quelle famille ?\n• 3. Suffixe : quelle classe grammaticale donne-t-il au mot ? (nom, adjectif, verbe, adverbe)\n• Exemples : in-vis-ible (négation + voir + adjectif de possibilité), pro-long-ation (en avant + long + nom d\'action), ad-ministr-ateur (vers + ministr- + nom de métier), res-sembl-ance, livr-eur, livr-aison.\n• Entraîne-toi sur : défaillances, géographie, largeur, solidité, cerf-volant, ivre-mort, inexprimable.',
         tip: 'Trois questions, dans l\'ordre : sens du préfixe, idée du radical, classe du suffixe.'
       },
       {
         type: 'axes',
         natureId: 'decomposition',
         sentence: 'Un passage souterrain.',
-        prompt: 'Analyse « souterrain » sur les 3 axes :',
+        prompt: 'Décompose « souterrain » en trois morceaux :',
         axes: [
           {
             label: 'Préfixe sou-',
@@ -2631,7 +2635,7 @@ const PHRASES_STEPS_DATA = [
             answer: 0
           },
           {
-            label: 'Suffixe -ain : classe',
+            label: 'Suffixe -ain : le mot est un...',
             options: ['Nom', 'Adjectif', 'Verbe'],
             answer: 1
           }
@@ -2645,7 +2649,7 @@ const PHRASES_STEPS_DATA = [
         type: 'axes',
         natureId: 'decomposition',
         sentence: 'Une prolongation inattendue.',
-        prompt: 'Analyse « prolongation » sur les 3 axes :',
+        prompt: 'Décompose « prolongation » en trois morceaux :',
         axes: [
           {
             label: 'Préfixe pro-',
@@ -2658,8 +2662,8 @@ const PHRASES_STEPS_DATA = [
             answer: 0
           },
           {
-            label: 'Suffixe -ation : classe',
-            options: ['Adjectif', 'Nom d\'action', 'Verbe'],
+            label: 'Suffixe -ation : le mot est un...',
+            options: ['Adjectif', 'Nom qui désigne une action', 'Verbe'],
             answer: 1
           }
         ],
@@ -2671,7 +2675,7 @@ const PHRASES_STEPS_DATA = [
       {
         type: 'qcm',
         natureId: 'decomposition',
-        prompt: '« Inexprimable » (Pouchkine) se décompose en...',
+        prompt: '« Inexprimable » se décompose en...',
         options: ['in- + exprim- + -able', 'inex- + primable', 'inexprim- + -able'],
         answer: 0,
         hint: 'Négation + exprimer + que l\'on peut.',
@@ -2696,18 +2700,18 @@ const PHRASES_STEPS_DATA = [
         word: 'largeur / solidité',
         sentenceA: 'La largeur du papier.',
         sentenceB: 'La solidité du papier.',
-        prompt: 'Dans quelle phrase le suffixe est-il -ité, nom de qualité ?',
+        prompt: 'Dans quelle phrase le suffixe -ité forme-t-il un nom qui désigne une qualité ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 1,
         hint: 'Largeur = -eur, solidité = -ité.',
-        explanationRight: 'Exact ! Solidité = solide + -ité, nom de qualité (texte de Pouchkine).',
+        explanationRight: 'Exact ! Solidité = solide + -ité, nom qui désigne la qualité d\'être solide.',
         explanationWrong: 'Largeur finit en -eur. Le suffixe -ité est dans solidité, phrase B.',
         testTip: '-ité = qualité.'
       },
       {
         type: 'qcm',
         natureId: 'decomposition',
-        prompt: '« Cerf-volant » et « ivre-mort » (Pouchkine) sont...',
+        prompt: '« Cerf-volant » et « ivre-mort » sont...',
         options: ['Des dérivés', 'Des mots composés', 'Des locutions'],
         answer: 1,
         hint: 'Deux mots associés à chaque fois.',
@@ -2719,7 +2723,7 @@ const PHRASES_STEPS_DATA = [
         type: 'ardoise',
         natureId: 'decomposition',
         title: 'Exercice sur ardoise — Analyse complète',
-        prompt: 'Analyse sur ton ardoise, en 3 axes chacun : défaillances, géographie, largeur, solidité, inexprimable. Puis écris la classe des mots composant cerf-volant et ivre-mort.',
+        prompt: 'Analyse sur ton ardoise, en 3 axes chacun : défaillances, géographie, largeur, solidité, inexprimable. Puis écris la nature (nom, adjectif, verbe...) de chaque morceau de cerf-volant et d\'ivre-mort.',
         checklist: [
           'défaillances = dé- + faill- + -ance (nom)',
           'géographie = gé- (terre) + -graphie (écriture), composition savante',
@@ -2727,7 +2731,7 @@ const PHRASES_STEPS_DATA = [
           'inexprimable = in- + exprim- + -able (adjectif)',
           'cerf-volant : nom + adjectif ; ivre-mort : adjectif + adjectif'
         ],
-        tip: 'C\'est la fiche 41 exercice 9, texte de Pouchkine.'
+        tip: 'Préfixe, radical, suffixe : toujours dans cet ordre.'
       }
     ]
   }
@@ -2770,8 +2774,8 @@ const PHRASES_EXAM_BANK_L2 = [
   {
     natureId: 'suffixes_noms',
     sentence: 'Une observation précise.',
-    prompt: '-ation forme...',
-    options: ['Un adjectif', 'Un nom d\'action', 'Un verbe', 'Un adverbe'],
+    prompt: 'Dans « observation », le suffixe -ation forme un nom qui désigne...',
+    options: ['Un adjectif', 'Une action', 'Un verbe', 'Un adverbe'],
     answer: 1,
     hint: 'Observer → observation.',
     expRight: '-ation forme des noms d\'action.',
@@ -2781,11 +2785,11 @@ const PHRASES_EXAM_BANK_L2 = [
   {
     natureId: 'suffixes_adjectifs',
     sentence: 'Un chemin pierreux.',
-    prompt: '-eux exprime...',
-    options: ['La possibilité', 'L\'abondance', 'La négation', 'Le métier'],
+    prompt: 'Dans « pierreux », le suffixe -eux veut dire...',
+    options: ['Que l\'on peut', 'Plein de', 'La négation', 'Le métier'],
     answer: 1,
     hint: 'Plein de pierres.',
-    expRight: '-eux dit la possession, l\'abondance.',
+    expRight: '-eux dit « plein de » (possession, abondance).',
     expWrong: 'Pierreux = plein de pierres.',
     testTip: '-eux = plein de.'
   },
@@ -2815,7 +2819,7 @@ const PHRASES_EXAM_BANK_L2 = [
     type: 'axes',
     natureId: 'decomposition',
     sentence: 'Un passage souterrain.',
-    prompt: 'Analyse « souterrain » :',
+    prompt: 'Décompose « souterrain » :',
     axes: [
       {
         label: 'Préfixe sou-',
@@ -2863,8 +2867,8 @@ const PHRASES_EXAM_BANK_L2 = [
   {
     natureId: 'suffixes_noms',
     sentence: 'La gentillesse compte.',
-    prompt: '-esse forme...',
-    options: ['Un nom de qualité', 'Un nom de métier', 'Un adjectif', 'Un verbe'],
+    prompt: 'Dans « gentillesse », le suffixe -esse forme un nom qui désigne...',
+    options: ['Une qualité', 'Un métier', 'Un adjectif', 'Un verbe'],
     answer: 0,
     hint: 'Gentil → gentillesse.',
     expRight: '-esse forme des noms de qualité.',
@@ -2897,7 +2901,7 @@ const PHRASES_EXAM_BANK_L2 = [
     type: 'axes',
     natureId: 'decomposition',
     sentence: 'Une prolongation.',
-    prompt: 'Analyse « prolongation » :',
+    prompt: 'Décompose « prolongation » :',
     axes: [
       {
         label: 'Préfixe pro-',
@@ -2905,8 +2909,8 @@ const PHRASES_EXAM_BANK_L2 = [
         answer: 0
       },
       {
-        label: 'Suffixe -ation',
-        options: ['Nom d\'action', 'Adjectif'],
+        label: 'Suffixe -ation : le mot désigne...',
+        options: ['Une action', 'Un adjectif'],
         answer: 0
       }
     ],
@@ -2929,11 +2933,11 @@ const PHRASES_EXAM_BANK_L2 = [
   {
     natureId: 'suffixes_verbes',
     sentence: 'Arrête de rêvasser.',
-    prompt: '-asser est un suffixe...',
-    options: ['De métier', 'Péjoratif', 'De possibilité', 'De qualité'],
+    prompt: 'Dans « rêvasser », le suffixe -asser donne un sens...',
+    options: ['De métier', 'Péjoratif (en mauvais, sans sérieux)', 'De possibilité', 'De qualité'],
     answer: 1,
     hint: 'Rêver mollement.',
-    expRight: '-asser est péjoratif.',
+    expRight: '-asser est péjoratif : en mauvais, sans sérieux.',
     expWrong: 'Rêvasser a une nuance péjorative.',
     testTip: '-asser péjoratif.'
   },
@@ -2951,11 +2955,11 @@ const PHRASES_EXAM_BANK_L2 = [
   {
     natureId: 'suffixes_noms',
     sentence: 'Un petit chaton.',
-    prompt: '-on est un suffixe...',
-    options: ['De métier', 'Diminutif', 'De qualité', 'Péjoratif'],
+    prompt: 'Dans « chaton », le suffixe -on sert à dire...',
+    options: ['Un métier', 'En petit (diminutif)', 'Une qualité', 'En mauvais (péjoratif)'],
     answer: 1,
     hint: 'Petit chat.',
-    expRight: '-on est diminutif.',
+    expRight: '-on est diminutif : il dit « en petit ».',
     expWrong: 'Chaton = petit chat.',
     testTip: '-on diminutif.'
   },
@@ -3009,8 +3013,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
   {
     natureId: 'suffixes_noms',
     sentence: 'La fermière se lève tôt.',
-    prompt: '-ière désigne...',
-    options: ['Une qualité', 'Un métier', 'Un diminutif', 'Un lieu'],
+    prompt: 'Dans « fermière », le suffixe -ière désigne...',
+    options: ['Une qualité', 'Un métier', 'En petit (diminutif)', 'Un lieu'],
     answer: 1,
     hint: 'Qui travaille à la ferme.',
     expRight: '-ière forme des noms de métier.',
@@ -3020,11 +3024,11 @@ const PHRASES_EXAM_BANK_L2_S2 = [
   {
     natureId: 'suffixes_adjectifs',
     sentence: 'Un visage expressif.',
-    prompt: '-if exprime...',
-    options: ['La possibilité', 'L\'aptitude', 'La négation', 'Le diminutif'],
+    prompt: 'Dans « expressif », le suffixe -if veut dire...',
+    options: ['Que l\'on peut', 'Qui a le don, la capacité', 'La négation', 'En petit'],
     answer: 1,
     hint: 'Qui exprime.',
-    expRight: '-if dit l\'aptitude, la qualité active.',
+    expRight: '-if dit l\'aptitude : qui a le don, la capacité.',
     expWrong: 'Expressif = qui exprime.',
     testTip: '-if = aptitude.'
   },
@@ -3032,7 +3036,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     type: 'axes',
     natureId: 'decomposition',
     sentence: 'Un administrateur.',
-    prompt: 'Analyse « administrateur » :',
+    prompt: 'Décompose « administrateur » :',
     axes: [
       {
         label: 'Préfixe ad-',
@@ -3040,8 +3044,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
         answer: 0
       },
       {
-        label: 'Suffixe -ateur',
-        options: ['Nom de métier', 'Adjectif'],
+        label: 'Suffixe -ateur : le mot désigne...',
+        options: ['Une personne, un métier', 'Un adjectif'],
         answer: 0
       }
     ],
@@ -3097,8 +3101,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
   {
     natureId: 'suffixes_noms',
     sentence: 'Une bouchée de pain.',
-    prompt: '-ée exprime...',
-    options: ['Le métier', 'Le contenu, la mesure', 'La qualité', 'Le diminutif'],
+    prompt: 'Dans « bouchée », le suffixe -ée désigne...',
+    options: ['Le métier', 'Le contenu, la mesure', 'La qualité', 'En petit (diminutif)'],
     answer: 1,
     hint: 'Contenu de la bouche.',
     expRight: '-ée dit le contenu, la mesure.',
@@ -3109,7 +3113,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     type: 'axes',
     natureId: 'decomposition',
     sentence: 'Une ressemblance frappante.',
-    prompt: 'Analyse « ressemblance » :',
+    prompt: 'Décompose « ressemblance » :',
     axes: [
       {
         label: 'Radical sembl-',
@@ -3152,11 +3156,11 @@ const PHRASES_EXAM_BANK_L2_S2 = [
   {
     natureId: 'suffixes_adjectifs',
     sentence: 'Un élève richissime.',
-    prompt: '-issime exprime...',
-    options: ['Le diminutif', 'Le superlatif', 'La possibilité', 'La négation'],
+    prompt: 'Dans « richissime », le suffixe -issime veut dire...',
+    options: ['En petit', 'Très, au plus haut point (superlatif)', 'Que l\'on peut', 'La négation'],
     answer: 1,
     hint: 'Très riche.',
-    expRight: '-issime est superlatif.',
+    expRight: '-issime est superlatif : très, au plus haut point.',
     expWrong: 'Richissime = extrêmement riche.',
     testTip: '-issime superlatif.'
   },
@@ -3167,15 +3171,15 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     options: ['larg- + -eur', 'large + -ur', 'la- + -rgeur', 'l- + -argeur'],
     answer: 0,
     hint: 'Qualité d\'être large.',
-    expRight: 'Larg- + -eur, nom de qualité.',
+    expRight: 'Larg- + -eur : nom qui désigne la qualité d\'être large.',
     expWrong: 'Radical larg-.',
     testTip: 'larg- + -eur.'
   },
   {
     natureId: 'suffixes_noms',
     sentence: 'Le journalisme moderne.',
-    prompt: '-isme exprime...',
-    options: ['Le diminutif', 'La doctrine, la profession', 'Le lieu', 'Le contenu'],
+    prompt: 'Dans « journalisme », le suffixe -isme désigne...',
+    options: ['En petit (diminutif)', 'La doctrine, la profession', 'Le lieu', 'Le contenu'],
     answer: 1,
     hint: 'Métier, domaine.',
     expRight: '-isme dit doctrine ou profession.',
