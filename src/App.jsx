@@ -3987,7 +3987,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
    - "sentence" : phrase française naturelle, inédite et sans faute
    - "target" : mot ou groupe exact présent dans sentence (pour morphologie lexicale) ou "" (pour les questions axes)
    - "prompt" : consigne OBLIGATOIRE, explicite et courte, qui nomme l'élément visé et demande exactement ce que les options permettent de trancher (ex. si les options sont « pluriel fautif / pluriel correct », le prompt demande si le pluriel est correct). INTERDITS : les libellés génériques « quelle est la nature précise ou le groupe ? », « quelle est la bonne réponse ? » ou tout énoncé qui ne correspond pas aux options.
-   - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
+   - "options" : tableau de EXACTEMENT 4 choix TOUS DIFFÉRENTS les uns des autres (jamais deux options exactement identiques, jamais deux options qui disent la même chose avec d'autres mots ; des options proches mais réellement différentes restent possibles), courts et parallèles dans leur formulation, sans ambiguïté grammaticale, une seule réponse défendable. Pour une question d'orthographe ou de pluriel, propose 4 graphies différentes et demande laquelle est correcte, plutôt que des phrases « oui car… / non on devrait écrire… ». Évite les cas où deux graphies sont admises (rectifications de 1990, pluriels de composés discutés comme abat-jour/abat-jours) : choisis un exemple sans ambiguïté.
    - "answer" : entier 0, 1, 2 ou 3
    - "hint", "expRight", "expWrong", "testTip"
 3. Pour une question "axes" (uniquement sur préfixes/suffixes/familles), chaque objet contient :
@@ -4075,6 +4075,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
     const options = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
     const answer = Number(item.answer);
     if (options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
+    if (new Set(options.map((o) => o.toLowerCase().trim())).size !== 4) continue;
 
     let natureId = validNatureIds.includes(item.natureId) ? item.natureId : '';
     if (!natureId) {
