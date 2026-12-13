@@ -309,12 +309,6 @@ const NATURES_SHEETS = [
         desc: 'Fusion de deux mots',
         words: 'courriel, Brexit, bistronomie, burkini, attachiant',
         example: 'Envoie-moi un courriel.'
-      },
-      {
-        title: 'Suffixe zéro',
-        desc: 'Dérivation sans suffixe visible',
-        words: 'un vol (de voler), un cri',
-        example: 'Un cri retentit.'
       }
     ]
   },
@@ -907,7 +901,7 @@ const STEPS_DATA = [
         type: 'memo',
         tag: 'Mémo — Étape 6',
         title: 'Créer des mots autrement',
-        body: '• CONVERSION : le mot change de classe grammaticale (de nature) sans changer de forme (le manger : un verbe devenu nom).\n• TRONCATION : mot raccourci (ordi, manif, métro, psy, appart).\n• SIGLAISON : initiales (SPA, PDG, BD, SNCF, ONU).\n• MOT-VALISE : fusion de deux mots (courriel, Brexit, bistronomie, burkini, attachiant).\n• EMPRUNT : mot d\'une autre langue (job, slalom, pizza, sandwich).\n• DOUBLET : même ancêtre, deux formes (ministère / métier, du latin ministerium).\n• Accent circonflexe étymologique : trace d\'un ancien s (ancêtre, forêt). Suffixe zéro : un vol, un cri.',
+        body: '• CONVERSION : le mot change de classe grammaticale (de nature) sans changer de forme (le manger : un verbe devenu nom).\n• TRONCATION : mot raccourci (ordi, manif, métro, psy, appart).\n• SIGLAISON : initiales (SPA, PDG, BD, SNCF, ONU).\n• MOT-VALISE : fusion de deux mots (courriel, Brexit, bistronomie, burkini, attachiant).\n• EMPRUNT : mot d\'une autre langue (job, slalom, pizza, sandwich).\n• DOUBLET : même ancêtre, deux formes (ministère / métier, du latin ministerium).\n• Accent circonflexe étymologique : trace d\'un ancien s (ancêtre, forêt).',
         tip: 'Mot-valise = deux mots fusionnés ; sigle = initiales ; troncation = fin coupée.'
       },
       {
