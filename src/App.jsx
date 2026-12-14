@@ -3702,13 +3702,46 @@ async function decryptRelayMessage(cryptoKey, rawStr) {
   return null;
 }
 
+
+let mqttLoaderPromise = null;
+function loadMqtt() {
+  if (window.mqtt) return Promise.resolve(window.mqtt);
+  if (mqttLoaderPromise) return mqttLoaderPromise;
+  mqttLoaderPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+    s.onload = () => window.mqtt ? resolve(window.mqtt) : reject(new Error('mqtt'));
+    s.onerror = () => { mqttLoaderPromise = null; reject(new Error('mqtt')); };
+    document.head.appendChild(s);
+  });
+  return mqttLoaderPromise;
+}
+let sharedMqttClient = null;
+async function getMqttClient() {
+  const mqtt = await loadMqtt();
+  if (sharedMqttClient && sharedMqttClient.connected) return sharedMqttClient;
+  const client = mqtt.connect('wss://public.cloud.shiftr.io:443', { username: 'public', password: 'public', clientId: 'gm_' + Math.random().toString(36).slice(2, 12), reconnectPeriod: 2000, connectTimeout: 8000 });
+  sharedMqttClient = client;
+  await new Promise((resolve, reject) => { client.once('connect', resolve); client.once('error', reject); setTimeout(() => reject(new Error('mqtt timeout')), 9000); });
+  return client;
+}
+async function subscribeRelay(topic, cryptoKey, onPayload) {
+  const client = await getMqttClient();
+  const fullTopic = 'gm-key-relay/' + topic;
+  client.subscribe(fullTopic);
+  const handler = async (tpc, msg) => {
+    if (tpc !== fullTopic) return;
+    const payload = await decryptRelayMessage(cryptoKey, msg.toString());
+    if (payload) onPayload(payload);
+  };
+  client.on('message', handler);
+  return { close: () => { try { client.unsubscribe(fullTopic); client.removeListener('message', handler); } catch {} } };
+}
+
 async function sendRelayMessage(topic, cryptoKey, payloadObj) {
   const body = await encryptRelayMessage(cryptoKey, payloadObj);
-  const res = await fetch(`https://ntfy.sh/${topic}`, {
-    method: 'POST',
-    body
-  });
-  if (!res.ok) throw new Error(`Relay HTTP ${res.status}`);
+  const client = await getMqttClient();
+  await new Promise((resolve, reject) => client.publish('gm-key-relay/' + topic, body, { qos: 1 }, (e) => e ? reject(e) : resolve()));
 }
 
 
@@ -6769,22 +6802,10 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
       };
 
       // Techno 1 : Relais HTTPS/SSE chiffré de bout en bout (fonctionne sur tous les mobiles 4G/5G/iOS/Android)
-      const es = new EventSource(`https://ntfy.sh/${topic}/sse`);
-      hostEsRef.current = es;
-
-      es.addEventListener('message', async (ev) => {
-        try {
-          const parsed = JSON.parse(ev.data);
-          if (!parsed?.message) return;
-          const payload = await decryptRelayMessage(cryptoKey, parsed.message);
-          if (!payload || payload.senderId === senderId) return;
-          if (payload.type === 'REQUEST_KEY') {
-            handleIncomingRequest(payload.reqId, payload.deviceName, null);
-          }
-        } catch {
-          // ignore
-        }
-      });
+      subscribeRelay(topic, cryptoKey, (payload) => {
+        if (payload.senderId === senderId) return;
+        if (payload.type === 'REQUEST_KEY') handleIncomingRequest(payload.reqId, payload.deviceName, null);
+      }).then((sub) => { hostEsRef.current = sub; }).catch(() => {});
 
       // Dès que le canal HTTPS est prêt, on affiche immédiatement le code (pas besoin d'attendre WebRTC)
       setShareCode(code);
@@ -6954,25 +6975,13 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
       const { topic, cryptoKey } = await deriveRelayContext(cleaned);
 
       // Techno 1 : Relais HTTPS/SSE E2EE (écoute d'abord, puis POST de la demande)
-      const es = new EventSource(`https://ntfy.sh/${topic}/sse`);
-      clientEsRef.current = es;
-
-      es.addEventListener('message', async (ev) => {
-        try {
-          const parsed = JSON.parse(ev.data);
-          if (!parsed?.message) return;
-          const payload = await decryptRelayMessage(cryptoKey, parsed.message);
-          if (!payload || payload.senderId === senderId) return;
-          if (payload.reqId && payload.reqId !== reqId) return;
-          if (payload.type === 'API_KEY' && typeof payload.apiKey === 'string' && payload.apiKey.trim()) {
-            finishSuccess(payload.apiKey);
-          } else if (payload.type === 'REJECTED') {
-            finishRejected();
-          }
-        } catch {
-          // ignore
-        }
+      const sub = await subscribeRelay(topic, cryptoKey, (payload) => {
+        if (payload.senderId === senderId) return;
+        if (payload.reqId && payload.reqId !== reqId) return;
+        if (payload.type === 'API_KEY' && typeof payload.apiKey === 'string' && payload.apiKey.trim()) finishSuccess(payload.apiKey);
+        else if (payload.type === 'REJECTED') finishRejected();
       });
+      clientEsRef.current = sub;
 
       // Envoie la demande chiffrée sur le relais HTTPS
       await sendRelayMessage(topic, cryptoKey, {
